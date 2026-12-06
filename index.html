@@ -2,13 +2,434 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NEXUS GAME HUB</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>NEXUS | Game Library</title>
+<style>
+:root{
+  --bg:#080b14;
+  --panel:#111827;
+  --panel2:#172238;
+  --cyan:#35e6ff;
+  --purple:#9875ff;
+  --text:#f4f7ff;
+  --muted:#91a0b8;
+  --border:#263249;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse at 15% 0%,#12304a66,transparent 38%),
+    radial-gradient(ellipse at 90% 25%,#46276b33,transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+button,input{font:inherit}
+a{text-decoration:none;color:inherit}
+.nav{
+  height:72px;padding:0 7%;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  background:#080b14dd;
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:5;
+  backdrop-filter:blur(15px);
+}
+.logo{
+  font-size:25px;font-weight:900;
+  letter-spacing:4px;color:var(--cyan);
+  text-shadow:0 0 20px #35e6ff66;
+}
+.nav small{color:#7ce9b3;font-size:10px;letter-spacing:1px}
+.hero{
+  text-align:center;padding:85px 20px 65px;
+  max-width:950px;margin:auto;
+}
+.eyebrow{
+  color:var(--cyan);font-size:10px;
+  letter-spacing:3px;font-weight:bold;
+}
+.hero h1{
+  font-size:clamp(45px,9vw,82px);
+  margin:22px 0 15px;font-weight:900;
+  letter-spacing:-4px;
+}
+.hero h1 span{
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  color:transparent;background-clip:text;
+}
+.hero p{
+  max-width:550px;margin:auto;
+  color:var(--muted);font-size:14px;line-height:1.8;
+}
+.hero a{
+  display:inline-block;margin-top:28px;
+  background:var(--cyan);color:#07121c;
+  font-weight:900;font-size:11px;
+  padding:15px 24px;border-radius:8px;
+}
+.container{max-width:1150px;margin:auto;padding:20px 22px 80px}
+.heading{
+  display:flex;justify-content:space-between;
+  align-items:end;gap:15px;margin:20px 0 24px;
+}
+.heading h2{margin:0;font-size:23px}
+.heading p{color:var(--muted);font-size:11px;margin:8px 0 0}
+.cyan{color:var(--cyan)}
+.count{font-size:11px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.search{flex:1;min-width:200px;position:relative}
+.search input{
+  width:100%;padding:15px 16px;
+  border:1px solid var(--border);border-radius:9px;
+  background:var(--panel);color:white;outline:none;
+}
+.search input:focus{border-color:var(--cyan)}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filter{
+  padding:0 13px;border:1px solid var(--border);
+  border-radius:8px;background:var(--panel);
+  color:var(--muted);font-size:10px;
+  font-weight:bold;cursor:pointer;
+}
+.filter.active,.filter:hover{
+  border-color:var(--cyan);color:var(--cyan);
+  background:#35e6ff12;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.card{
+  background:linear-gradient(145deg,#172238,#101624);
+  border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;
+  transition:.2s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:#35e6ff88;
+  box-shadow:0 12px 30px #0005;
+}
+.cover{
+  height:165px;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.cover img{
+  width:100%;height:100%;object-fit:cover;
+  position:absolute;inset:0;
+}
+.cover .emoji{
+  font-size:57px;position:relative;z-index:1;
+  text-shadow:0 4px 20px #0008;
+}
+.cover:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,#111827,transparent 75%);
+}
+.blue{background:radial-gradient(circle,#17658c,#101624)}
+.purple{background:radial-gradient(circle,#6842a0,#101624)}
+.red{background:radial-gradient(circle,#983d51,#101624)}
+.green{background:radial-gradient(circle,#27785e,#101624)}
+.orange{background:radial-gradient(circle,#a65e2e,#101624)}
+.pink{background:radial-gradient(circle,#913e83,#101624)}
+.content{padding:17px}
+.topline{
+  display:flex;justify-content:space-between;
+  gap:8px;align-items:center;
+}
+.topline h3{font-size:15px;margin:0}
+.tag{
+  font-size:9px;color:var(--cyan);
+  border:1px solid #35e6ff44;
+  border-radius:5px;padding:5px 7px;
+}
+.desc{
+  min-height:36px;color:var(--muted);
+  font-size:11px;line-height:1.65;margin:12px 0 16px;
+}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.action{
+  display:flex;justify-content:center;align-items:center;
+  min-height:39px;padding:9px 7px;
+  border-radius:7px;font-size:10px;
+  font-weight:900;text-align:center;
+  border:1px solid transparent;
+}
+.primary{background:var(--cyan);color:#06131c}
+.download{background:linear-gradient(100deg,#8d70ff,#b18cff);color:white}
+.fallback{
+  display:block;text-align:center;
+  margin-top:10px;padding:9px;
+  color:#aebbd0;font-size:10px;
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+.action:hover,.fallback:hover{filter:brightness(1.15)}
+.empty{
+  grid-column:1/-1;text-align:center;
+  color:var(--muted);padding:45px 15px;
+  border:1px dashed var(--border);border-radius:12px;
+}
+.info{
+  margin-top:45px;padding:22px;
+  border:1px solid var(--border);
+  border-radius:12px;background:#111827aa;
+}
+.info h3{font-size:13px}
+.info p{color:var(--muted);font-size:11px;line-height:1.8}
+footer{
+  border-top:1px solid var(--border);
+  padding:28px 7%;display:flex;
+  justify-content:space-between;gap:12px;
+  flex-wrap:wrap;color:var(--muted);font-size:10px;
+}
+footer strong{color:var(--cyan);letter-spacing:2px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){
+  .grid{grid-template-columns:1fr}
+  .hero{padding:65px 18px 45px}
+  .hero h1{letter-spacing:-2px}
+  .nav{padding:0 20px}
+  .heading{align-items:start;flex-direction:column}
+  .filter{height:36px}
+}
+</style>
 </head>
-<body style="background:#080d18;color:#00e5ff;text-align:center;padding:80px 20px;font-family:Arial">
-  <h1>NEXUS GAME HUB</h1>
-  <p>Welcome to NEXUS</p>
-  <a href="./game-hub/" style="color:white">Vào Game Hub</a>
+<body>
+
+<nav class="nav">
+  <a href="#" class="logo">NEXUS</a>
+  <small>● SYSTEM ONLINE</small>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">THE ULTIMATE GAME COLLECTION</div>
+  <h1>DISCOVER <span>NEXUS</span></h1>
+  <p>
+    Khám phá thư viện game, truy cập liên kết chính
+    hoặc tải game từ nguồn được cung cấp.
+  </p>
+  <a href="#library">KHÁM PHÁ THƯ VIỆN ↓</a>
+</header>
+
+<main class="container" id="library">
+  <div class="heading">
+    <div>
+      <h2>GAME <span class="cyan">LIBRARY</span></h2>
+      <p>Chọn game và truy cập liên kết bạn cần</p>
+    </div>
+    <span class="count" id="count">00 GAMES</span>
+  </div>
+
+  <div class="toolbar">
+    <div class="search">
+      <input id="search" type="search"
+        placeholder="⌕  Tìm kiếm game...">
+    </div>
+    <div class="filters">
+      <button class="filter active" data-filter="all">TẤT CẢ</button>
+      <button class="filter" data-filter="action">HÀNH ĐỘNG</button>
+      <button class="filter" data-filter="adventure">PHIÊU LƯU</button>
+      <button class="filter" data-filter="other">KHÁC</button>
+    </div>
+  </div>
+
+  <section class="grid" id="games"></section>
+
+  <section class="info">
+    <h3>✦ ABOUT NEXUS</h3>
+    <p>
+      NEXUS là thư viện liên kết game độc lập.
+      Hãy kiểm tra nguồn tải, quyền phân phối và độ an toàn
+      của tệp trước khi tải xuống. NEXUS không lưu trữ
+      các tệp game từ những máy chủ bên ngoài.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <strong>NEXUS GAMING HUB</strong>
+  <span>© 2026 NEXUS · VERSION 2.0</span>
+</footer>
+
+<script>
+/*
+THÊM GAME MỚI:
+name       = Tên game
+description= Mô tả
+category   = action / adventure / other
+icon       = Emoji đại diện
+art        = blue / purple / red / green / orange / pink
+image      = URL ảnh (không bắt buộc)
+main       = Link chính
+backup     = Link phụ
+download   = Link tải game
+*/
+
+const games = [
+  {
+    name:"Game Alpha",
+    description:"Mô tả tựa game đầu tiên của bạn.",
+    category:"action",
+    categoryName:"HÀNH ĐỘNG",
+    icon:"⚔️",
+    art:"blue",
+    image:"",
+    main:"",
+    backup:"",
+    download:""
+  },
+  {
+    name:"Game Beta",
+    description:"Khám phá trải nghiệm phiêu lưu mới.",
+    category:"adventure",
+    categoryName:"PHIÊU LƯU",
+    icon:"🌌",
+    art:"purple",
+    image:"",
+    main:"",
+    backup:"",
+    download:""
+  },
+  {
+    name:"Game Gamma",
+    description:"Thêm thông tin giới thiệu về game.",
+    category:"other",
+    categoryName:"KHÁC",
+    icon:"🎮",
+    art:"red",
+    image:"",
+    main:"",
+    backup:"",
+    download:""
+  }
+];
+
+let activeFilter="all";
+
+function safeURL(value){
+  try{
+    const u=new URL(value);
+    if(u.protocol==="https:" || u.protocol==="http:") return u.href;
+  }catch(e){}
+  return "";
+}
+
+function makeLink(url,label,style){
+  const valid=safeURL(url);
+  if(!valid){
+    const span=document.createElement("span");
+    span.className="action "+style;
+    span.textContent=label+" · CHƯA CÓ LINK";
+    span.style.opacity=".45";
+    span.style.cursor="default";
+    return span;
+  }
+  const a=document.createElement("a");
+  a.className="action "+style;
+  a.textContent=label;
+  a.href=valid;
+  a.target="_blank";
+  a.rel="noopener noreferrer";
+  return a;
+}
+
+function render(){
+  const query=document.getElementById("search").value.toLowerCase().trim();
+  const list=games.filter(g=>{
+    const matchesText=(g.name+" "+g.description).toLowerCase().includes(query);
+    const matchesCategory=activeFilter==="all" || g.category===activeFilter;
+    return matchesText && matchesCategory;
+  });
+
+  document.getElementById("count").textContent=
+    String(list.length).padStart(2,"0")+" GAMES";
+
+  const grid=document.getElementById("games");
+  grid.replaceChildren();
+
+  if(!list.length){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="Không tìm thấy game phù hợp.";
+    grid.appendChild(empty);
+    return;
+  }
+
+  list.forEach(g=>{
+    const card=document.createElement("article");
+    card.className="card";
+
+    const cover=document.createElement("div");
+    cover.className="cover "+g.art;
+
+    if(safeURL(g.image)){
+      const img=document.createElement("img");
+      img.src=safeURL(g.image);
+      img.alt=g.name;
+      img.loading="lazy";
+      img.onerror=()=>img.remove();
+      cover.appendChild(img);
+    }
+
+    const emoji=document.createElement("span");
+    emoji.className="emoji";
+    emoji.textContent=g.icon;
+    cover.appendChild(emoji);
+
+    const content=document.createElement("div");
+    content.className="content";
+
+    const topline=document.createElement("div");
+    topline.className="topline";
+
+    const title=document.createElement("h3");
+    title.textContent=g.name;
+
+    const tag=document.createElement("span");
+    tag.className="tag";
+    tag.textContent=g.categoryName;
+
+    topline.append(title,tag);
+
+    const desc=document.createElement("p");
+    desc.className="desc";
+    desc.textContent=g.description;
+
+    const actions=document.createElement("div");
+    actions.className="actions";
+    actions.append(
+      makeLink(g.main,"LINK CHÍNH","primary"),
+      makeLink(g.download,"↓ TẢI GAME","download")
+    );
+
+    const backup=makeLink(g.backup,"↗ LINK PHỤ","fallback");
+
+    content.append(topline,desc,actions,backup);
+    card.append(cover,content);
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById("search").addEventListener("input",render);
+
+document.querySelectorAll(".filter").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter=btn.dataset.filter;
+    render();
+  });
+});
+
+render();
+</script>
 </body>
 </html>

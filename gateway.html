@@ -1,84 +1,392 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b16">
-<title>NEXUS | Gateway</title>
+<title>NEXUS | Wallet Gateway</title>
+
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:24px;
- font-family:Arial,sans-serif;
- color:#fff;
- background:
- radial-gradient(ellipse at 50% 0%,#172b52 0%,transparent 55%),
- #080b16;
+ min-height:100vh;padding:25px;
+ font-family:Arial,sans-serif;color:#fff;
+ background:radial-gradient(ellipse at 50% 0%,#172b52,transparent 55%),#080b16;
 }
-.container{
- width:100%;max-width:520px;text-align:center;
- padding:42px 26px;
- border:1px solid #263c60;
- border-radius:24px;
- background:rgba(13,20,38,.88);
- box-shadow:0 0 55px #00c8ff18;
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:25px 0}
+.logo{font-size:38px;font-weight:900;letter-spacing:8px;color:#50ddff;text-shadow:0 0 22px #00cfff88}
+.tagline{margin-top:10px;color:#9eacc4;font-size:12px;letter-spacing:3px}
+.panel{
+ margin:18px 0;padding:24px;
+ border:1px solid #263c60;border-radius:18px;
+ background:rgba(13,20,38,.92);
+ box-shadow:0 0 35px #00c8ff12;
 }
-.logo{
- font-size:42px;font-weight:900;letter-spacing:8px;
- color:#50ddff;
- text-shadow:0 0 22px #00cfff88;
+h1{font-size:23px;margin-bottom:12px}
+h2{font-size:17px;margin-bottom:16px;color:#50ddff}
+p{color:#9eacc4;font-size:14px;line-height:1.7}
+input{
+ width:100%;padding:14px;margin:7px 0;
+ border:1px solid #29466b;border-radius:9px;
+ background:#080f20;color:#fff;font-size:14px;
 }
-.tagline{
- margin-top:12px;color:#9eacc4;
- font-size:13px;letter-spacing:3px;
+button,.enter{
+ display:inline-block;padding:13px 18px;margin:7px 5px 0 0;
+ border:0;border-radius:9px;cursor:pointer;
+ background:linear-gradient(100deg,#35dfff,#8b8aff);
+ color:#06111b;font-weight:900;text-decoration:none;
 }
-.line{
- height:1px;margin:30px 0;
- background:linear-gradient(90deg,transparent,#00d9ff,transparent);
-}
-h1{font-size:25px;margin-bottom:12px}
-.description{
- color:#9eacc4;font-size:14px;line-height:1.8;
-}
+button.secondary{background:#1c2d49;color:#dceaff;border:1px solid #355174}
+button:disabled{opacity:.5;cursor:not-allowed}
 .status{
- display:inline-flex;align-items:center;gap:9px;
- margin-top:26px;padding:9px 15px;
+ display:inline-block;margin:10px 0;padding:8px 13px;
  border:1px solid #245b57;border-radius:30px;
  color:#75e8c4;font-size:12px;
 }
-.dot{
- width:7px;height:7px;border-radius:50%;
- background:#55e8ad;box-shadow:0 0 10px #55e8ad;
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat{padding:18px;border-radius:12px;background:#101c32;border:1px solid #263c60}
+.stat small{color:#91a4c1;font-size:12px}
+.stat strong{display:block;margin-top:9px;font-size:25px;color:#50ddff}
+.muted{color:#71839e;font-size:12px}
+.message{margin-top:12px;font-size:13px;line-height:1.6;color:#9eacc4}
+.error{color:#ff9292}
+.success{color:#75e8c4}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:12px 8px;text-align:left;border-bottom:1px solid #26364e}
+th{color:#50ddff}
+td{color:#c5d2e5}
+.table-wrap{overflow-x:auto}
+.hidden{display:none!important}
+.footer{text-align:center;padding:25px;color:#596982;font-size:11px}
+@media(max-width:500px){
+ body{padding:12px}
+ .panel{padding:17px}
+ .logo{font-size:30px}
 }
-.enter{
- display:block;margin-top:30px;padding:16px;
- border-radius:12px;text-decoration:none;
- color:#06111b;font-weight:900;
- background:linear-gradient(100deg,#35dfff,#8b8aff);
- transition:.2s;
-}
-.enter:hover{transform:translateY(-3px);filter:brightness(1.1)}
-.footer{margin-top:28px;color:#596982;font-size:11px}
 </style>
 </head>
+
 <body>
 <main class="container">
+
+<header>
  <div class="logo">NEXUS</div>
- <div class="tagline">G A M E &nbsp; G A T E W A Y</div>
- <div class="line"></div>
- <h1>Welcome to NEXUS</h1>
- <p class="description">
-  Cổng truy cập chính thức của NEXUS Game Hub.<br>
-  Khám phá thư viện trò chơi và các đường dẫn được tuyển chọn.
- </p>
- <div class="status"><span class="dot"></span> GATEWAY ONLINE</div>
+ <div class="tagline">G A M E &nbsp; W A L L E T</div>
+ <div class="status" id="connectionStatus">ĐANG KẾT NỐI...</div>
+</header>
+
+<section class="panel">
+ <h1>NEXUS Wallet</h1>
+ <p>Ví điểm thưởng NEXUS. Đăng nhập để xem số dư và lịch sử giao dịch của tài khoản.</p>
+ <p class="muted">DEMO WALLET · Chưa hỗ trợ rút tiền thật.</p>
+</section>
+
+<section class="panel" id="authPanel">
+ <h2>Tài khoản NEXUS</h2>
+
+ <div id="authForms">
+  <input id="name" type="text" placeholder="Tên hiển thị (chỉ dùng khi đăng ký)" autocomplete="name">
+  <input id="email" type="email" placeholder="Email" autocomplete="email">
+  <input id="password" type="password" placeholder="Mật khẩu" autocomplete="current-password">
+
+  <button id="loginBtn">ĐĂNG NHẬP</button>
+  <button id="registerBtn" class="secondary">TẠO TÀI KHOẢN</button>
+ </div>
+
+ <div id="accountInfo" class="hidden">
+  <p>Đang đăng nhập bằng:</p>
+  <p id="accountEmail" class="success"></p>
+  <button id="logoutBtn" class="secondary">ĐĂNG XUẤT</button>
+ </div>
+
+ <div id="authMessage" class="message" role="status"></div>
+</section>
+
+<section id="walletPanel" class="panel hidden">
+ <h2>Tổng quan ví</h2>
+ <div class="grid">
+  <div class="stat">
+   <small>SỐ DƯ</small>
+   <strong id="balance">$0.00</strong>
+  </div>
+  <div class="stat">
+   <small>TỔNG ĐÃ GHI NHẬN</small>
+   <strong id="earned">$0.00</strong>
+  </div>
+  <div class="stat">
+   <small>TRẠNG THÁI VÍ</small>
+   <strong id="walletStatus" style="font-size:17px">--</strong>
+  </div>
+ </div>
+ <p id="walletMessage" class="message">Đang tải dữ liệu ví...</p>
+</section>
+
+<section id="historyPanel" class="panel hidden">
+ <h2>Lịch sử giao dịch</h2>
+ <div class="table-wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>Loại</th>
+     <th>Số tiền</th>
+     <th>Trạng thái</th>
+     <th>Mô tả</th>
+    </tr>
+   </thead>
+   <tbody id="historyBody">
+    <tr><td colspan="4">Chưa có dữ liệu.</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="muted" style="margin-top:12px">Lịch sử chỉ hiển thị giao dịch mà tài khoản có quyền đọc.</p>
+</section>
+
+<section class="panel">
+ <h2>Gateway</h2>
+ <p>Cổng truy cập chính thức của NEXUS Game Hub.</p>
  <a class="enter" href="./index.html">CONTINUE TO NEXUS</a>
- <div class="footer">NEXUS PROJECT · GAME HUB</div>
+</section>
+
+<div class="footer">NEXUS PROJECT · GAME HUB · DEMO WALLET</div>
 </main>
+
+<script>
+(() => {
+"use strict";
+
+/* APPWRITE CONFIG */
+const ENDPOINT = "https://nyc.cloud.appwrite.io/v1";
+const PROJECT_ID = "6b1639660025223a9ee3";
+const DATABASE_ID = "6b163acd000dfdb1d681";
+
+const WALLET_TABLE_ID = "Money_wallet";
+const HISTORY_TABLE_ID = "nexus_wallet_history";
+
+const $ = id => document.getElementById(id);
+
+const statusEl = $("connectionStatus");
+const authMessage = $("authMessage");
+
+function showMessage(element, message, type = "") {
+ element.textContent = message;
+ element.className = "message " + type;
+}
+
+function money(cents) {
+ const value = Number(cents || 0);
+ return "$" + (value / 100).toFixed(2);
+}
+
+function setConnected(message, success) {
+ statusEl.textContent = message;
+ statusEl.style.color = success ? "#75e8c4" : "#ff9292";
+ statusEl.style.borderColor = success ? "#245b57" : "#703b48";
+}
+
+if (!window.Appwrite) {
+ setConnected("KHÔNG TẢI ĐƯỢC APPWRITE SDK", false);
+ showMessage(authMessage, "Không thể tải Appwrite SDK. Hãy kiểm tra kết nối mạng.");
+ return;
+}
+
+const client = new Appwrite.Client()
+ .setEndpoint(ENDPOINT)
+ .setProject(PROJECT_ID);
+
+const account = new Appwrite.Account(client);
+const tablesDB = new Appwrite.TablesDB(client);
+
+let currentUser = null;
+
+async function loadWallet() {
+ $("walletPanel").classList.remove("hidden");
+ $("historyPanel").classList.remove("hidden");
+
+ $("balance").textContent = "--";
+ $("earned").textContent = "--";
+ $("walletStatus").textContent = "Đang tải";
+
+ showMessage($("walletMessage"), "Đang tải dữ liệu từ Appwrite...");
+
+ try {
+  const result = await tablesDB.listRows({
+   databaseId: DATABASE_ID,
+   tableId: WALLET_TABLE_ID,
+   queries: [
+    Appwrite.Query.equal("userId", currentUser.$id),
+    Appwrite.Query.limit(1)
+   ]
+  });
+
+  if (!result.rows.length) {
+   $("balance").textContent = "$0.00";
+   $("earned").textContent = "$0.00";
+   $("walletStatus").textContent = "Chưa khởi tạo";
+   showMessage(
+    $("walletMessage"),
+    "Tài khoản chưa có bản ghi ví. Ví cần được khởi tạo bởi hệ thống phía máy chủ."
+   );
+  } else {
+   const wallet = result.rows[0];
+
+   $("balance").textContent = money(wallet.balanceCents);
+   $("earned").textContent = money(wallet.balanceCents);
+   $("walletStatus").textContent = wallet.status || "active";
+
+   showMessage($("walletMessage"), "Đã tải dữ liệu ví từ Appwrite.", "success");
+  }
+ } catch (error) {
+  console.error(error);
+  $("walletStatus").textContent = "Chưa truy cập";
+  showMessage(
+   $("walletMessage"),
+   "Không đọc được dữ liệu ví. Có thể bảng chưa cấp quyền đọc theo từng dòng hoặc chưa có bản ghi cho tài khoản này. (" + error.message + ")",
+   "error"
+  );
+ }
+
+ await loadHistory();
+}
+
+async function loadHistory() {
+ const body = $("historyBody");
+ body.innerHTML = "<tr><td colspan='4'>Đang tải...</td></tr>";
+
+ try {
+  const result = await tablesDB.listRows({
+   databaseId: DATABASE_ID,
+   tableId: HISTORY_TABLE_ID,
+   queries: [
+    Appwrite.Query.equal("userId", currentUser.$id),
+    Appwrite.Query.orderDesc("$createdAt"),
+    Appwrite.Query.limit(20)
+   ]
+  });
+
+  body.replaceChildren();
+
+  if (!result.rows.length) {
+   body.innerHTML = "<tr><td colspan='4'>Chưa có giao dịch.</td></tr>";
+   return;
+  }
+
+  result.rows.forEach(row => {
+   const tr = document.createElement("tr");
+
+   [
+    row.type || "--",
+    money(row.amountCents),
+    row.status || "--",
+    row.description || "--"
+   ].forEach(value => {
+    const td = document.createElement("td");
+    td.textContent = value;
+    tr.appendChild(td);
+   });
+
+   body.appendChild(tr);
+  });
+ } catch (error) {
+  console.error(error);
+  body.innerHTML =
+   "<tr><td colspan='4'>Không thể tải lịch sử. Hãy kiểm tra quyền đọc của bảng.</td></tr>";
+ }
+}
+
+async function refreshSession() {
+ try {
+  currentUser = await account.get();
+  $("authForms").classList.add("hidden");
+  $("accountInfo").classList.remove("hidden");
+  $("accountEmail").textContent = currentUser.email;
+  $("authPanel").classList.remove("hidden");
+  setConnected("APPWRITE ONLINE · ĐÃ ĐĂNG NHẬP", true);
+  await loadWallet();
+ } catch {
+  currentUser = null;
+  $("authForms").classList.remove("hidden");
+  $("accountInfo").classList.add("hidden");
+  $("walletPanel").classList.add("hidden");
+  $("historyPanel").classList.add("hidden");
+  setConnected("APPWRITE ONLINE · CHƯA ĐĂNG NHẬP", true);
+ }
+}
+
+$("loginBtn").addEventListener("click", async () => {
+ const email = $("email").value.trim();
+ const password = $("password").value;
+
+ if (!email || !password) {
+  showMessage(authMessage, "Nhập email và mật khẩu trước.", "error");
+  return;
+ }
+
+ $("loginBtn").disabled = true;
+ showMessage(authMessage, "Đang đăng nhập...");
+
+ try {
+  await account.createEmailPasswordSession({email, password});
+  showMessage(authMessage, "Đăng nhập thành công.", "success");
+  await refreshSession();
+ } catch (error) {
+  showMessage(authMessage, "Đăng nhập thất bại: " + error.message, "error");
+ } finally {
+  $("loginBtn").disabled = false;
+ }
+});
+
+$("registerBtn").addEventListener("click", async () => {
+ const name = $("name").value.trim();
+ const email = $("email").value.trim();
+ const password = $("password").value;
+
+ if (!name || !email || !password) {
+  showMessage(authMessage, "Hãy nhập tên hiển thị, email và mật khẩu.", "error");
+  return;
+ }
+
+ if (password.length < 8) {
+  showMessage(authMessage, "Mật khẩu cần có ít nhất 8 ký tự.", "error");
+  return;
+ }
+
+ $("registerBtn").disabled = true;
+ showMessage(authMessage, "Đang tạo tài khoản...");
+
+ try {
+  await account.create({
+   userId: Appwrite.ID.unique(),
+   email,
+   password,
+   name
+  });
+
+  await account.createEmailPasswordSession({email, password});
+  showMessage(authMessage, "Tạo tài khoản thành công.", "success");
+  await refreshSession();
+ } catch (error) {
+  showMessage(authMessage, "Không thể tạo tài khoản: " + error.message, "error");
+ } finally {
+  $("registerBtn").disabled = false;
+ }
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+ try {
+  await account.deleteSession({sessionId: "current"});
+  currentUser = null;
+  showMessage(authMessage, "Đã đăng xuất.", "success");
+  await refreshSession();
+ } catch (error) {
+  showMessage(authMessage, "Đăng xuất thất bại: " + error.message, "error");
+ }
+});
+
+refreshSession();
+})();
+</script>
 </body>
-</html>
+ </html>

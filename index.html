@@ -32,7 +32,7 @@ body{
 button,input{font:inherit}
 a{text-decoration:none;color:inherit}
 
-/* INTRO WALL */
+/* INTRO */
 #introScreen{
   position:fixed;
   inset:0;
@@ -44,30 +44,53 @@ a{text-decoration:none;color:inherit}
   background:
     radial-gradient(ellipse at 50% 45%,#173344 0%,transparent 55%),
     linear-gradient(145deg,#111c27,#05090e 75%);
-  transition:opacity 1.2s ease,transform 1.2s ease,visibility 1.2s;
+}
+.wall-surface{
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  grid-template-rows:repeat(5,1fr);
+  gap:3px;
+  perspective:1000px;
+  z-index:1;
+}
+.wall-tile{
+  background:linear-gradient(145deg,#1b3445,#0b1722 75%);
+  border:1px solid #34506466;
+  box-shadow:inset 0 0 25px #00cfff12;
+  opacity:1;
+  transform:translate(0,0) rotate(0);
+  transition:
+    transform 1.5s cubic-bezier(.5,.05,.8,.3),
+    opacity 1.1s ease;
+  transition-delay:var(--delay,0s);
 }
 .wall-grid{
   position:absolute;
   inset:0;
+  z-index:2;
   opacity:.2;
   background-image:
     linear-gradient(#526575 1px,transparent 1px),
     linear-gradient(90deg,#526575 1px,transparent 1px);
   background-size:65px 65px;
-  mask-image:linear-gradient(to bottom,black,transparent);
+  pointer-events:none;
 }
 .wall-light{
   position:absolute;
+  z-index:2;
   width:500px;
   height:500px;
   border-radius:50%;
   background:#00d9ff;
   filter:blur(180px);
   opacity:.13;
+  pointer-events:none;
 }
 .wall-content{
   position:relative;
-  z-index:3;
+  z-index:5;
   width:90%;
   text-align:center;
   color:white;
@@ -127,7 +150,7 @@ a{text-decoration:none;color:inherit}
   box-shadow:0 0 35px #00eaff;
   transform:translateY(-3px);
 }
-#enterGame:disabled{cursor:wait}
+#enterGame:disabled{cursor:wait;opacity:.7}
 .intro-footer{
   margin-top:65px;
   color:#526b7b;
@@ -147,7 +170,7 @@ a{text-decoration:none;color:inherit}
 .wall-vignette{
   position:absolute;
   inset:0;
-  z-index:2;
+  z-index:3;
   pointer-events:none;
   box-shadow:inset 0 0 150px 35px #000;
 }
@@ -176,9 +199,31 @@ a{text-decoration:none;color:inherit}
   80%{transform:translate(3px,2px)}
 }
 #introScreen.falling{
+  background:transparent;
+  pointer-events:none;
+}
+#introScreen.falling .wall-content,
+#introScreen.falling .wall-grid,
+#introScreen.falling .wall-light,
+#introScreen.falling .wall-vignette,
+#introScreen.falling .wall-cracks{
   opacity:0;
-  visibility:hidden;
-  transform:scale(1.12);
+  transition:opacity .3s ease;
+}
+#introScreen.falling .wall-tile{
+  transform:translate3d(var(--tx),var(--ty),0)
+            rotate(var(--rot)) scale(.65);
+  opacity:0;
+}
+#introScreen.finished{
+  display:none!important;
+  pointer-events:none!important;
+}
+
+@media(prefers-reduced-motion:reduce){
+  #introScreen.falling .wall-tile{
+    transition-duration:.3s;
+  }
 }
 
 /* LIBRARY */
@@ -440,6 +485,7 @@ footer strong{color:var(--cyan);letter-spacing:2px}
 
 <!-- NEXUS INTRO -->
 <div id="introScreen">
+  <div class="wall-surface" id="wallSurface"></div>
   <div class="wall-grid"></div>
   <div class="wall-light"></div>
 
@@ -469,14 +515,13 @@ footer strong{color:var(--cyan);letter-spacing:2px}
              M500 350 L590 390 L650 360 L730 430
              M500 350 L480 440 L430 510 L450 600
              M500 350 L540 450 L600 520 L570 620"
-          fill="none" stroke="#00eaff"
-          stroke-width="2" />
+          fill="none" stroke="#00eaff" stroke-width="2"/>
   </svg>
 
   <div class="wall-vignette"></div>
 </div>
 
-<!-- LIBRARY CŨ -->
+<!-- LIBRARY -->
 <nav class="nav">
   <a href="#" class="logo">NEXUS</a>
   <small>● SYSTEM ONLINE</small>
@@ -533,22 +578,62 @@ footer strong{color:var(--cyan);letter-spacing:2px}
 </footer>
 
 <script>
-/* INTRO ANIMATION */
-const introScreen=document.getElementById("introScreen");
-const enterGame=document.getElementById("enterGame");
+/* INTRO WALL DESTRUCTION */
+const introScreen = document.getElementById("introScreen");
+const enterGame = document.getElementById("enterGame");
+const wallSurface = document.getElementById("wallSurface");
+
+let introStarted = false;
+
+/* Create wall fragments */
+if(wallSurface){
+  const columns = 7;
+  const rows = 5;
+
+  for(let i=0;i<columns*rows;i++){
+    const tile = document.createElement("div");
+    tile.className = "wall-tile";
+
+    const col = i % columns;
+    const row = Math.floor(i / columns);
+
+    const randomX = (Math.random()-.5)*260;
+    const randomY = 150 + Math.random()*350;
+    const centerX = (col-(columns-1)/2)*90;
+    const centerY = (row-(rows-1)/2)*65;
+
+    tile.style.setProperty("--tx",(centerX*.25+randomX)+"px");
+    tile.style.setProperty("--ty",(centerY*.2+randomY)+"px");
+    tile.style.setProperty("--rot",((Math.random()-.5)*130)+"deg");
+    tile.style.setProperty("--delay",(Math.random()*.2)+"s");
+
+    wallSurface.appendChild(tile);
+  }
+}
+
+function finishIntro(){
+  if(!introScreen) return;
+  introScreen.classList.add("finished");
+  setTimeout(()=>{
+    if(introScreen.isConnected) introScreen.remove();
+  },150);
+}
 
 if(introScreen && enterGame){
   enterGame.addEventListener("click",()=>{
-    enterGame.disabled=true;
+    if(introStarted) return;
+    introStarted = true;
+
+    enterGame.disabled = true;
     introScreen.classList.add("cracking");
 
     setTimeout(()=>{
-      introScreen.classList.add("falling");
+      if(introScreen.isConnected){
+        introScreen.classList.add("falling");
+      }
     },700);
 
-    setTimeout(()=>{
-      introScreen.remove();
-    },1900);
+    setTimeout(finishIntro,2800);
   });
 }
 

@@ -415,7 +415,7 @@ a{text-decoration:none;color:inherit}
   line-height:1.65;
   margin:12px 0 16px;
 }
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.actions{display:grid;grid-template-columns:1fr;gap:8px}
 .action{
   display:flex;
   justify-content:center;
@@ -706,8 +706,8 @@ function render(){
   topline.append(title,tag);
   const desc=document.createElement("p");desc.className="desc";desc.textContent=g.description||"";
   const actions=document.createElement("div");actions.className="actions";
-  actions.append(makeLink(g.main_url,"LINK CHÍNH","primary"),makeGateLink(g,"↓ TẢI GAME","download"));
-  content.append(topline,desc,actions,makeLink(g.backup_url,"↗ LINK PHỤ","fallback"));
+  actions.append(makeGateLink(g,"↓ TẢI GAME","download"));
+  content.append(topline,desc,actions);
   card.append(cover,content);grid.appendChild(card);
  });
 }

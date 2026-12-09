@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b14">
 <title>NEXUS | Game Library</title>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>
 
 <style>
 :root{
@@ -248,6 +249,11 @@ a{text-decoration:none;color:inherit}
   text-shadow:0 0 20px #35e6ff66;
 }
 .nav small{color:#7ce9b3;font-size:10px;letter-spacing:1px}
+.auth-controls{display:flex;align-items:center;gap:10px}
+.auth-controls button{border:1px solid var(--cyan);border-radius:7px;padding:9px 12px;background:#35e6ff12;color:var(--cyan);font-size:10px;font-weight:800;cursor:pointer}
+.auth-controls button:hover{background:var(--cyan);color:#07121c}
+#authUser{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:540px){.auth-controls{gap:6px}.auth-controls button{padding:8px;font-size:9px}#authUser{max-width:100px}}
 .hero{
   text-align:center;
   padding:85px 20px 65px;
@@ -524,7 +530,11 @@ footer strong{color:var(--cyan);letter-spacing:2px}
 <!-- LIBRARY -->
 <nav class="nav">
   <a href="#" class="logo">NEXUS</a>
-  <small>● SYSTEM ONLINE</small>
+  <div class="auth-controls">
+    <small id="authUser">● Đang kiểm tra tài khoản...</small>
+    <button id="loginButton" type="button" hidden>ĐĂNG NHẬP</button>
+    <button id="logoutButton" type="button" hidden>ĐĂNG XUẤT</button>
+  </div>
 </nav>
 
 <header class="hero">
@@ -583,6 +593,42 @@ import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const SUPABASE_URL='https://axuzfjlrourdbccjdtge.supabase.co';
 const SUPABASE_KEY='sb_publishable_JvWrPmZTRtlNTVynAYK6aw_VlLrEfjv';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+
+// Dùng chung Appwrite project với Wallet_login_user.
+const {Client,Account,OAuthProvider}=window.Appwrite;
+const appwriteClient=new Client()
+ .setEndpoint('https://nyc.cloud.appwrite.io/v1')
+ .setProject('6b1639660025223a9ee3');
+const account=new Account(appwriteClient);
+const authUser=document.getElementById('authUser');
+const loginButton=document.getElementById('loginButton');
+const logoutButton=document.getElementById('logoutButton');
+async function refreshAuth(){
+ try{
+  const user=await account.get();
+  authUser.textContent='● '+(user.name||user.email||'Đã đăng nhập');
+  loginButton.hidden=true;logoutButton.hidden=false;
+ }catch{
+  authUser.textContent='● Chưa đăng nhập';
+  loginButton.hidden=false;logoutButton.hidden=true;
+ }
+}
+loginButton.addEventListener('click',async()=>{
+ loginButton.disabled=true;loginButton.textContent='ĐANG CHUYỂN...';
+ try{
+  const returnUrl=window.location.origin+window.location.pathname+window.location.search;
+  await account.createOAuth2Session(OAuthProvider.Google,returnUrl,returnUrl+'?login=failed');
+ }catch(error){
+  console.error('Appwrite login:',error);
+  authUser.textContent='Không thể mở đăng nhập';
+  loginButton.disabled=false;loginButton.textContent='ĐĂNG NHẬP';
+ }
+});
+logoutButton.addEventListener('click',async()=>{
+ logoutButton.disabled=true;
+ try{await account.deleteSession('current');}catch(error){console.error('Appwrite logout:',error);}
+ await refreshAuth();logoutButton.disabled=false;
+});
 
 /* INTRO WALL DESTRUCTION */
 const introScreen = document.getElementById("introScreen");
@@ -717,6 +763,7 @@ document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",(
  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
  btn.classList.add("active");activeFilter=btn.dataset.filter;render();
 }));
+await refreshAuth();
 await loadGames();
 </script>
 </body>

@@ -577,7 +577,12 @@ footer strong{color:var(--cyan);letter-spacing:2px}
   <span>© 2026 NEXUS · VERSION 2.0</span>
 </footer>
 
-<script>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL='https://axuzfjlrourdbccjdtge.supabase.co';
+const SUPABASE_KEY='sb_publishable_JvWrPmZTRtlNTVynAYK6aw_VlLrEfjv';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+
 /* INTRO WALL DESTRUCTION */
 const introScreen = document.getElementById("introScreen");
 const enterGame = document.getElementById("enterGame");
@@ -637,167 +642,84 @@ if(introScreen && enterGame){
   });
 }
 
-/* GAME DATA */
-const games = [
-  {
-    name:"Game Alpha",
-    description:"Mô tả tựa game đầu tiên của bạn.",
-    category:"action",
-    categoryName:"HÀNH ĐỘNG",
-    icon:"⚔️",
-    art:"blue",
-    image:"",
-    main:"",
-    backup:"",
-    download:""
-  },
-  {
-    name:"Game Beta",
-    description:"Khám phá trải nghiệm phiêu lưu mới.",
-    category:"adventure",
-    categoryName:"PHIÊU LƯU",
-    icon:"🌌",
-    art:"purple",
-    image:"",
-    main:"",
-    backup:"",
-    download:""
-  },
-  {
-    name:"Game Gamma",
-    description:"Thêm thông tin giới thiệu về game.",
-    category:"other",
-    categoryName:"KHÁC",
-    icon:"🎮",
-    art:"red",
-    image:"",
-    main:"",
-    backup:"",
-    download:""
-  }
-];
-
+/* GAME DATA ĐƯỢC ĐỒNG BỘ TỪ ADMIN_PANEL */
+let games=[];
 let activeFilter="all";
-
+const categoryMeta={
+ action:{name:"HÀNH ĐỘNG",icon:"⚔️",art:"blue"},
+ adventure:{name:"PHIÊU LƯU",icon:"🌌",art:"purple"},
+ other:{name:"KHÁC",icon:"🎮",art:"red"}
+};
 function safeURL(value){
-  try{
-    const u=new URL(value);
-    if(u.protocol==="https:" || u.protocol==="http:") return u.href;
-  }catch(e){}
-  return "";
+ try{const u=new URL(value);if(u.protocol==="https:"||u.protocol==="http:")return u.href;}catch(e){}
+ return "";
 }
-
 function makeLink(url,label,style){
-  const valid=safeURL(url);
-
-  if(!valid){
-    const span=document.createElement("span");
-    span.className="action "+style;
-    span.textContent=label+" · CHƯA CÓ LINK";
-    span.style.opacity=".45";
-    span.style.cursor="default";
-    return span;
-  }
-
-  const a=document.createElement("a");
-  a.className="action "+style;
-  a.textContent=label;
-  a.href=valid;
-  a.target="_blank";
-  a.rel="noopener noreferrer";
-  return a;
+ const valid=safeURL(url);
+ if(!valid){
+  const span=document.createElement("span");
+  span.className="action "+style;span.textContent=label+" · CHƯA CÓ LINK";
+  span.style.opacity=".45";span.style.cursor="default";return span;
+ }
+ const a=document.createElement("a");a.className="action "+style;a.textContent=label;
+ a.href=valid;a.target="_blank";a.rel="noopener noreferrer";return a;
 }
-
 function render(){
-  const query=document.getElementById("search").value.toLowerCase().trim();
-
-  const list=games.filter(g=>{
-    const matchesText=(g.name+" "+g.description).toLowerCase().includes(query);
-    const matchesCategory=activeFilter==="all" || g.category===activeFilter;
-    return matchesText && matchesCategory;
-  });
-
-  document.getElementById("count").textContent=
-    String(list.length).padStart(2,"0")+" GAMES";
-
-  const grid=document.getElementById("games");
-  grid.replaceChildren();
-
-  if(!list.length){
-    const empty=document.createElement("div");
-    empty.className="empty";
-    empty.textContent="Không tìm thấy game phù hợp.";
-    grid.appendChild(empty);
-    return;
+ const query=document.getElementById("search").value.toLowerCase().trim();
+ const list=games.filter(g=>(g.name+" "+g.description).toLowerCase().includes(query)
+  &&(activeFilter==="all"||g.category===activeFilter));
+ document.getElementById("count").textContent=String(list.length).padStart(2,"0")+" GAMES";
+ const grid=document.getElementById("games");grid.replaceChildren();
+ if(!list.length){
+  const empty=document.createElement("div");empty.className="empty";
+  empty.textContent=games.length?"Không tìm thấy game phù hợp.":"Chưa có game đang hiển thị. Hãy thêm game hoặc bật trạng thái hoạt động trong ADMIN_PANEL.";
+  grid.appendChild(empty);return;
+ }
+ list.forEach(g=>{
+  const meta=categoryMeta[g.category]||categoryMeta.other;
+  const card=document.createElement("article");card.className="card";
+  const cover=document.createElement("div");cover.className="cover "+meta.art;
+  if(safeURL(g.image_url)){
+   const img=document.createElement("img");img.src=safeURL(g.image_url);img.alt=g.name;img.loading="lazy";
+   img.onerror=()=>img.remove();cover.appendChild(img);
   }
-
-  list.forEach(g=>{
-    const card=document.createElement("article");
-    card.className="card";
-
-    const cover=document.createElement("div");
-    cover.className="cover "+g.art;
-
-    if(safeURL(g.image)){
-      const img=document.createElement("img");
-      img.src=safeURL(g.image);
-      img.alt=g.name;
-      img.loading="lazy";
-      img.onerror=()=>img.remove();
-      cover.appendChild(img);
-    }
-
-    const emoji=document.createElement("span");
-    emoji.className="emoji";
-    emoji.textContent=g.icon;
-    cover.appendChild(emoji);
-
-    const content=document.createElement("div");
-    content.className="content";
-
-    const topline=document.createElement("div");
-    topline.className="topline";
-
-    const title=document.createElement("h3");
-    title.textContent=g.name;
-
-    const tag=document.createElement("span");
-    tag.className="tag";
-    tag.textContent=g.categoryName;
-
-    topline.append(title,tag);
-
-    const desc=document.createElement("p");
-    desc.className="desc";
-    desc.textContent=g.description;
-
-    const actions=document.createElement("div");
-    actions.className="actions";
-    actions.append(
-      makeLink(g.main,"LINK CHÍNH","primary"),
-      makeLink(g.download,"↓ TẢI GAME","download")
-    );
-
-    const backup=makeLink(g.backup,"↗ LINK PHỤ","fallback");
-
-    content.append(topline,desc,actions,backup);
-    card.append(cover,content);
-    grid.appendChild(card);
-  });
+  const emoji=document.createElement("span");emoji.className="emoji";emoji.textContent=meta.icon;cover.appendChild(emoji);
+  const content=document.createElement("div");content.className="content";
+  const topline=document.createElement("div");topline.className="topline";
+  const title=document.createElement("h3");title.textContent=g.name;
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=meta.name;
+  topline.append(title,tag);
+  const desc=document.createElement("p");desc.className="desc";desc.textContent=g.description||"";
+  const actions=document.createElement("div");actions.className="actions";
+  actions.append(makeLink(g.main_url,"LINK CHÍNH","primary"),makeLink(g.download_url,"↓ TẢI GAME","download"));
+  content.append(topline,desc,actions,makeLink(g.backup_url,"↗ LINK PHỤ","fallback"));
+  card.append(cover,content);grid.appendChild(card);
+ });
 }
-
+async function loadGames(){
+ const grid=document.getElementById("games");
+ grid.innerHTML='<div class="empty">Đang tải thư viện game...</div>';
+ try{
+  const {data,error}=await supabase.from("games")
+   .select("id,name,description,image_url,download_url,is_active,category,main_url,backup_url,created_at")
+   .eq("is_active",true).order("created_at",{ascending:false});
+  if(error)throw error;
+  games=(data||[]).map(g=>({...g,category:categoryMeta[g.category]?g.category:"other",
+   name:String(g.name||""),description:String(g.description||"")}));
+  render();
+ }catch(error){
+  console.error("GameHub Supabase:",error);grid.replaceChildren();
+  const msg=document.createElement("div");msg.className="empty";
+  msg.textContent="Không tải được game. Hãy kiểm tra migration SQL và quyền SELECT công khai của bảng games trong Supabase.";
+  grid.appendChild(msg);document.getElementById("count").textContent="-- GAMES";
+ }
+}
 document.getElementById("search").addEventListener("input",render);
-
-document.querySelectorAll(".filter").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
-    btn.classList.add("active");
-    activeFilter=btn.dataset.filter;
-    render();
-  });
-});
-
-render();
+document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");activeFilter=btn.dataset.filter;render();
+}));
+await loadGames();
 </script>
 </body>
 </html>

@@ -530,11 +530,6 @@ footer strong{color:var(--cyan);letter-spacing:2px}
 <!-- LIBRARY -->
 <nav class="nav">
   <a href="#" class="logo">NEXUS</a>
-  <div class="auth-controls">
-    <small id="authUser">● Đang kiểm tra tài khoản...</small>
-    <button id="loginButton" type="button" hidden>ĐĂNG NHẬP</button>
-    <button id="logoutButton" type="button" hidden>ĐĂNG XUẤT</button>
-  </div>
 </nav>
 
 <header class="hero">
@@ -593,42 +588,6 @@ import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const SUPABASE_URL='https://axuzfjlrourdbccjdtge.supabase.co';
 const SUPABASE_KEY='sb_publishable_JvWrPmZTRtlNTVynAYK6aw_VlLrEfjv';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
-
-// Dùng chung Appwrite project với Wallet_login_user.
-const {Client,Account,OAuthProvider}=window.Appwrite;
-const appwriteClient=new Client()
- .setEndpoint('https://nyc.cloud.appwrite.io/v1')
- .setProject('6b1639660025223a9ee3');
-const account=new Account(appwriteClient);
-const authUser=document.getElementById('authUser');
-const loginButton=document.getElementById('loginButton');
-const logoutButton=document.getElementById('logoutButton');
-async function refreshAuth(){
- try{
-  const user=await account.get();
-  authUser.textContent='● '+(user.name||user.email||'Đã đăng nhập');
-  loginButton.hidden=true;logoutButton.hidden=false;
- }catch{
-  authUser.textContent='● Chưa đăng nhập';
-  loginButton.hidden=false;logoutButton.hidden=true;
- }
-}
-loginButton.addEventListener('click',async()=>{
- loginButton.disabled=true;loginButton.textContent='ĐANG CHUYỂN...';
- try{
-  const returnUrl=window.location.origin+window.location.pathname+window.location.search;
-  await account.createOAuth2Session(OAuthProvider.Google,returnUrl,returnUrl+'?login=failed');
- }catch(error){
-  console.error('Appwrite login:',error);
-  authUser.textContent='Không thể mở đăng nhập';
-  loginButton.disabled=false;loginButton.textContent='ĐĂNG NHẬP';
- }
-});
-logoutButton.addEventListener('click',async()=>{
- logoutButton.disabled=true;
- try{await account.deleteSession('current');}catch(error){console.error('Appwrite logout:',error);}
- await refreshAuth();logoutButton.disabled=false;
-});
 
 /* INTRO WALL DESTRUCTION */
 const introScreen = document.getElementById("introScreen");
@@ -763,7 +722,6 @@ document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",(
  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
  btn.classList.add("active");activeFilter=btn.dataset.filter;render();
 }));
-await refreshAuth();
 await loadGames();
 </script>
 </body>

@@ -679,10 +679,6 @@ function render(){
   const meta=categoryMeta[g.category]||categoryMeta.other;
   const card=document.createElement("article");card.className="card";
   const cover=document.createElement("div");cover.className="cover "+meta.art;
-  if(safeURL(g.image_url)){
-   const img=document.createElement("img");img.src=safeURL(g.image_url);img.alt=g.name;img.loading="lazy";
-   img.onerror=()=>img.remove();cover.appendChild(img);
-  }
   const emoji=document.createElement("span");emoji.className="emoji";emoji.textContent=meta.icon;cover.appendChild(emoji);
   const content=document.createElement("div");content.className="content";
   const topline=document.createElement("div");topline.className="topline";

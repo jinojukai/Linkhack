@@ -553,9 +553,10 @@ footer strong{color:var(--cyan);letter-spacing:2px}
     </div>
     <div class="filters">
       <button class="filter active" data-filter="all">TẤT CẢ</button>
-      <button class="filter" data-filter="action">HÀNH ĐỘNG</button>
-      <button class="filter" data-filter="adventure">PHIÊU LƯU</button>
-      <button class="filter" data-filter="other">KHÁC</button>
+      <button class="filter" data-filter="adr">ADR</button>
+      <button class="filter" data-filter="ios">IOS</button>
+      <button class="filter" data-filter="pc">PC</button>
+      <button class="filter" data-filter="other">OTHER</button>
     </div>
   </div>
 
@@ -646,9 +647,10 @@ if(introScreen && enterGame){
 let games=[];
 let activeFilter="all";
 const categoryMeta={
- action:{name:"HÀNH ĐỘNG",icon:"⚔️",art:"blue"},
- adventure:{name:"PHIÊU LƯU",icon:"🌌",art:"purple"},
- other:{name:"KHÁC",icon:"🎮",art:"red"}
+ adr:{name:"ADR",icon:"🧩",art:"blue"},
+ ios:{name:"IOS",icon:"📱",art:"purple"},
+ pc:{name:"PC",icon:"🖥️",art:"red"},
+ other:{name:"OTHER",icon:"🎮",art:"red"}
 };
 function safeURL(value){
  try{const u=new URL(value);if(u.protocol==="https:"||u.protocol==="http:")return u.href;}catch(e){}

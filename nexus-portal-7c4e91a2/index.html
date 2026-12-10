@@ -1591,6 +1591,7 @@ const $=id=>document.getElementById(id);
 const categories={adr:'ANDROID',ios:'IOS',pc:'PC',other:'KHÁC'};
 let games=[],activeFilter='all';
 function safeURL(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function gatewayURL(value){const target=safeURL(value);if(!target||!target.startsWith('https://'))return '';return 'https://jinojukai.github.io/GHOST_LINK/?url='+encodeURIComponent(target)}
 function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderFilters(){document.querySelectorAll('#categoryFilterBar [data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===activeFilter))}
 function normalizeSearch(value){return String(value??'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim()}
@@ -1628,7 +1629,7 @@ function renderGames(){
   const desc=document.createElement('p');desc.className='mod-desc';desc.textContent=g.description||'Liên kết game/client từ GHOST HUB.';
   const preview=document.createElement('button');preview.type='button';preview.className='preview-btn';preview.textContent='▣ XEM CHI TIẾT';preview.addEventListener('click',()=>openPreview(g));
   const download=document.createElement('a');download.className='download-cta';download.textContent='↓ TẢI / MỞ LIÊN KẾT';
-  if(url){download.href=url;download.target='_blank';download.rel='noopener noreferrer'}else{download.href='#';download.setAttribute('aria-disabled','true');download.addEventListener('click',e=>e.preventDefault())}
+  const gatewayHref=gatewayURL(url);if(gatewayHref){download.href=gatewayHref;download.target='_blank';download.rel='noopener noreferrer'}else{download.href='#';download.setAttribute('aria-disabled','true');download.title='Liên kết tải cần là HTTPS hợp lệ';download.addEventListener('click',e=>e.preventDefault())}
   const footer=document.createElement('div');footer.className='mod-footer-note';footer.innerHTML='<span>GHOST HUB · '+escapeHTML(cat)+'</span><span>↗</span>';
   body.append(identity,desc,preview,download,footer);card.append(banner,body);root.append(card);
  });
@@ -1639,7 +1640,7 @@ function openPreview(g){
  const p=document.createElement('p');p.textContent=g.description||'Chưa có mô tả.';$('previewBody').append(p);
  if(g.image_url&&safeURL(g.image_url)){const img=document.createElement('img');img.src=safeURL(g.image_url);img.alt='Ảnh xem trước';$('previewBody').append(img)}
  const url=safeURL(g.download_url||g.main_url||'');
- const a=$('previewDownload');if(url){a.href=url;a.style.display='flex'}else{a.removeAttribute('href');a.style.display='none'}
+ const a=$('previewDownload');const gatewayHref=gatewayURL(url);if(gatewayHref){a.href=gatewayHref;a.target='_blank';a.rel='noopener noreferrer';a.style.display='flex'}else{a.removeAttribute('href');a.style.display='none'}
  $('previewModal').classList.add('open');
 }
 function closePreview(){$('previewModal').classList.remove('open')}

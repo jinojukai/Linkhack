@@ -484,6 +484,34 @@ footer strong{color:var(--cyan);letter-spacing:2px}
   .intro-subtitle{font-size:10px;letter-spacing:2px}
   .intro-footer{margin-top:50px;font-size:8px}
 }
+
+/* NEXUS MUSIC PLAYER */
+#musicDock{position:fixed;z-index:1000;left:18px;right:18px;bottom:16px;max-width:560px;margin:auto;color:#f4f7ff;background:rgba(12,19,33,.96);border:1px solid #35e6ff66;border-radius:16px;box-shadow:0 12px 45px #0009,0 0 24px #35e6ff18;backdrop-filter:blur(18px);font-family:Arial,sans-serif}
+#musicDock *{box-sizing:border-box}
+.music-main{display:flex;align-items:center;gap:12px;padding:12px}
+.music-art{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#174c66,#543a83);font-size:23px}
+.music-meta{min-width:0;flex:1}
+.music-meta strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-meta small{display:block;color:#91a0b8;font-size:10px;margin-top:4px}
+.music-controls{display:flex;align-items:center;gap:6px}
+.music-btn{width:32px;height:32px;border:1px solid #33445d;border-radius:9px;background:#172238;color:#dffaff;cursor:pointer}
+.music-btn.play{width:38px;height:38px;background:#35e6ff;color:#07121c;border:0;font-weight:900;font-size:15px}
+.music-btn:hover{border-color:#35e6ff}
+#musicToggle{font-size:11px;width:auto;padding:0 10px}
+.music-progress{display:flex;align-items:center;gap:9px;padding:0 13px 11px}
+.music-progress span{font-size:9px;color:#91a0b8;min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
+#musicSeek{width:100%;accent-color:#35e6ff;cursor:pointer}
+#musicPlaylist{display:none;max-height:250px;overflow:auto;border-top:1px solid #263249;padding:8px}
+#musicPlaylist.open{display:block}
+.music-track{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;color:#dce7f7;text-align:left;cursor:pointer}
+.music-track:hover,.music-track.active{background:#35e6ff16;color:#35e6ff}
+.music-track span:first-child{width:22px;color:#71849d;font-size:10px}
+.music-track strong{font-size:11px;font-weight:700}
+.music-track small{margin-left:auto;color:#71849d;font-size:9px}
+.music-credit{padding:7px 12px 10px;color:#71849d;font-size:9px}
+.music-credit a{color:#35e6ff;text-decoration:underline}
+@media(max-width:520px){#musicDock{left:8px;right:8px;bottom:8px}.music-main{gap:8px;padding:10px}.music-art{width:38px;height:38px;flex-basis:38px}.music-controls{gap:4px}.music-btn{width:29px;height:29px}.music-btn.play{width:35px;height:35px}#musicToggle{padding:0 7px;font-size:10px}}
+
 </style>
 </head>
 
@@ -736,5 +764,128 @@ document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",(
 }));
 await loadGames();
 </script>
+
+<!-- BUILT-IN MUSIC PLAYER -->
+<aside id="musicDock" aria-label="Trình phát nhạc NEXUS">
+  <div class="music-main">
+    <div class="music-art" aria-hidden="true">♫</div>
+    <div class="music-meta"><strong id="musicTitle">SoundHelix Song 1</strong><small id="musicArtist">T. Schürger · SoundHelix</small></div>
+    <div class="music-controls">
+      <button class="music-btn" id="musicPrev" type="button" aria-label="Bài trước">|◀</button>
+      <button class="music-btn play" id="musicPlay" type="button" aria-label="Phát nhạc">▶</button>
+      <button class="music-btn" id="musicNext" type="button" aria-label="Bài tiếp">▶|</button>
+      <button class="music-btn" id="musicToggle" type="button" aria-expanded="false">♫ LIST</button>
+    </div>
+  </div>
+  <div class="music-progress">
+    <span id="musicCurrent">0:00</span>
+    <input id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Tua nhạc">
+    <span id="musicDuration">--:--</span>
+  </div>
+  <div id="musicPlaylist" aria-label="Danh sách bài nhạc"></div>
+  <div class="music-credit">Nhạc mẫu miễn phí từ SoundHelix · T. Schürger. <a href="https://www.soundhelix.com/" target="_blank" rel="noopener noreferrer">Nguồn & thông tin sử dụng</a>.</div>
+  <audio id="musicAudio" preload="none"></audio>
+</aside>
+<script>
+(() => {
+  const tracks = Array.from({length:12}, (_,i) => ({
+    title: "SoundHelix Song " + (i+1),
+    artist: "T. Schürger · SoundHelix",
+    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-" + (i+1) + ".mp3"
+  }));
+  const audio = document.getElementById("musicAudio");
+  const title = document.getElementById("musicTitle");
+  const artist = document.getElementById("musicArtist");
+  const playBtn = document.getElementById("musicPlay");
+  const playlist = document.getElementById("musicPlaylist");
+  const toggle = document.getElementById("musicToggle");
+  const seek = document.getElementById("musicSeek");
+  const currentTime = document.getElementById("musicCurrent");
+  const duration = document.getElementById("musicDuration");
+  let active = 0;
+  let seeking = false;
+
+  const clock = value => {
+    if (!Number.isFinite(value)) return "--:--";
+    const mins = Math.floor(value / 60);
+    const secs = Math.floor(value % 60).toString().padStart(2,"0");
+    return mins + ":" + secs;
+  };
+  function renderPlaylist(){
+    playlist.replaceChildren();
+    tracks.forEach((track,index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "music-track" + (index === active ? " active" : "");
+      const number = document.createElement("span");
+      number.textContent = String(index+1).padStart(2,"0");
+      const name = document.createElement("strong");
+      name.textContent = track.title;
+      const artistName = document.createElement("small");
+      artistName.textContent = "T. Schürger";
+      button.append(number,name,artistName);
+      button.addEventListener("click",() => loadTrack(index,true));
+      playlist.appendChild(button);
+    });
+  }
+  function loadTrack(index,autoplay){
+    active = (index + tracks.length) % tracks.length;
+    const track = tracks[active];
+    audio.src = track.src;
+    title.textContent = track.title;
+    artist.textContent = track.artist;
+    seek.value = "0";
+    currentTime.textContent = "0:00";
+    duration.textContent = "--:--";
+    renderPlaylist();
+    if(autoplay){
+      audio.play().then(() => {playBtn.textContent="Ⅱ";playBtn.setAttribute("aria-label","Tạm dừng nhạc");})
+        .catch(() => {playBtn.textContent="▶";playBtn.setAttribute("aria-label","Phát nhạc");});
+    } else {
+      playBtn.textContent = "▶";
+      playBtn.setAttribute("aria-label","Phát nhạc");
+    }
+  }
+  playBtn.addEventListener("click",() => {
+    if(!audio.src) loadTrack(active,false);
+    if(audio.paused){
+      audio.play().then(() => {playBtn.textContent="Ⅱ";playBtn.setAttribute("aria-label","Tạm dừng nhạc");})
+        .catch(() => {playBtn.textContent="▶";});
+    } else {
+      audio.pause();
+      playBtn.textContent="▶";
+      playBtn.setAttribute("aria-label","Phát nhạc");
+    }
+  });
+  document.getElementById("musicPrev").addEventListener("click",() => loadTrack(active-1,true));
+  document.getElementById("musicNext").addEventListener("click",() => loadTrack(active+1,true));
+  toggle.addEventListener("click",() => {
+    const open = playlist.classList.toggle("open");
+    toggle.textContent = open ? "ẨẨN LIST" : "♫ LIST";
+    toggle.setAttribute("aria-expanded",String(open));
+  });
+  audio.addEventListener("loadedmetadata",() => {duration.textContent=clock(audio.duration);});
+  audio.addEventListener("timeupdate",() => {
+    if(!seeking && Number.isFinite(audio.duration) && audio.duration > 0)
+      seek.value = String(Math.round(audio.currentTime/audio.duration*1000));
+    currentTime.textContent = clock(audio.currentTime);
+  });
+  seek.addEventListener("input",() => {
+    seeking = true;
+    if(Number.isFinite(audio.duration)) currentTime.textContent=clock(Number(seek.value)/1000*audio.duration);
+  });
+  seek.addEventListener("change",() => {
+    if(Number.isFinite(audio.duration)) audio.currentTime=Number(seek.value)/1000*audio.duration;
+    seeking = false;
+  });
+  audio.addEventListener("play",() => {playBtn.textContent="Ⅱ";playBtn.setAttribute("aria-label","Tạm dừng nhạc");});
+  audio.addEventListener("pause",() => {playBtn.textContent="▶";playBtn.setAttribute("aria-label","Phát nhạc");});
+  audio.addEventListener("ended",() => loadTrack(active+1,true));
+  audio.addEventListener("error",() => {artist.textContent="Không tải được bài này · thử bài kế tiếp";});
+  renderPlaylist();
+  loadTrack(0,false);
+})();
+</script>
+
 </body>
 </html>

@@ -1264,6 +1264,26 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
 @media(max-width:520px){.lobby-core{width:230px}.dimension{opacity:.7}.rift{opacity:.32}.lobby-center{max-width:94vw}.enter-title{font-size:clamp(39px,12vw,68px)}.lobby-subtitle{letter-spacing:.14em}}
 @media(prefers-reduced-motion:reduce){.lobby-cosmos:before,.dimension:before,.dimension:after,.rift:before,.rift:after,.orbit-one,.orbit-two,.lobby-center,.lobby-emblem,.enter-btn:after{animation:none!important}}
 
+
+/* ===== GHOST HUB search experience ===== */
+.search-panel{position:relative;margin:18px 0 15px;padding:14px;border:1px solid rgba(129,140,248,.2);border-radius:19px;background:linear-gradient(145deg,rgba(20,24,43,.92),rgba(10,13,26,.94));box-shadow:0 12px 32px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035);overflow:hidden}
+.search-panel:before{content:"";position:absolute;left:0;top:0;width:42%;height:1px;background:linear-gradient(90deg,transparent,#818cf8,transparent);opacity:.8}
+.search-label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 9px;color:#a5b4fc;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.17em}
+.search-shortcut{color:#65718f;font-size:8px;letter-spacing:.12em}
+.search-wrap{position:relative;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 13px;border:1px solid rgba(148,163,184,.2);border-radius:14px;background:rgba(4,8,20,.82);transition:border-color .2s,box-shadow .2s,background .2s}
+.search-wrap:focus-within{border-color:rgba(129,140,248,.8);background:rgba(9,13,31,.98);box-shadow:0 0 0 3px rgba(99,102,241,.13),0 0 25px rgba(99,102,241,.12)}
+.search-icon{flex:0 0 auto;color:#a5b4fc;font-size:27px;line-height:1;transform:rotate(-18deg)}
+#searchInput{flex:1;min-width:0;width:100%;height:50px;padding:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#f8fafc;font:500 13px Inter,system-ui,sans-serif}
+#searchInput::placeholder{color:#687590;opacity:1}
+#searchInput::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.search-clear{flex:0 0 30px;width:30px;height:30px;border:1px solid rgba(148,163,184,.18);border-radius:9px;background:rgba(51,65,85,.5);color:#c7d2fe;font-size:20px;line-height:1;cursor:pointer}
+.search-clear[hidden]{display:none}
+.search-clear:hover{background:rgba(99,102,241,.35);border-color:rgba(165,180,252,.5)}
+.search-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 3px 0;color:#71809f;font:500 9px 'JetBrains Mono',monospace}
+#searchCount{color:#a5b4fc;text-align:right;white-space:nowrap}
+.search-empty-action{margin-top:10px;padding:9px 13px;border:1px solid rgba(129,140,248,.32);border-radius:10px;background:rgba(79,70,229,.16);color:#c7d2fe;font-weight:700;cursor:pointer}
+@media(max-width:520px){.search-panel{margin:15px 0 13px;padding:12px;border-radius:16px}.search-wrap{min-height:50px;padding:0 11px}.search-label{font-size:8px}.search-meta{font-size:8px}.search-shortcut{font-size:7px}#searchInput{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -1313,7 +1333,15 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
   <section class="section-block" id="section-games">
     <div class="section-kicker-pill">🎮 THƯ VIỆN GAME &amp; CLIENT</div>
     <h2 class="section-heading">Game &amp; Client</h2>
-    <div class="search-wrap" style="margin-bottom:14px"><input id="searchInput" type="search" placeholder="Tìm app hoặc game..." aria-label="Tìm game"></div>
+    <div class="search-panel">
+      <label class="search-label" for="searchInput"><span>TÌM KIẾM THƯ VIỆN</span><span class="search-shortcut">GH / SEARCH</span></label>
+      <div class="search-wrap" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Nhập tên game, ứng dụng hoặc từ khóa..." aria-label="Tìm game và ứng dụng" autocomplete="off" spellcheck="false">
+        <button id="clearSearch" class="search-clear" type="button" aria-label="Xóa nội dung tìm kiếm" title="Xóa tìm kiếm" hidden>×</button>
+      </div>
+      <div class="search-meta"><span id="searchHint">Tìm theo tên hoặc mô tả</span><span id="searchCount" aria-live="polite">Đang tải thư viện…</span></div>
+    </div>
     <div class="filter-scroll" id="categoryFilterBar">
       <button class="filter-chip active" data-filter="all">TẤT CẢ</button>
       <button class="filter-chip" data-filter="adr">ANDROID</button>
@@ -1518,12 +1546,27 @@ let games=[],activeFilter='all';
 function safeURL(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderFilters(){document.querySelectorAll('#categoryFilterBar [data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===activeFilter))}
+function normalizeSearch(value){return String(value??'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d').trim()}
 function renderGames(){
- const q=$('searchInput').value.trim().toLowerCase();
- const filtered=games.filter(g=>(activeFilter==='all'||g.category===activeFilter)&&((g.name+' '+g.description).toLowerCase().includes(q)));
+ const rawQuery=$('searchInput').value.trim();
+ const q=normalizeSearch(rawQuery);
+ const filtered=games.filter(g=>{
+  const haystack=normalizeSearch([g.name,g.description,categories[g.category]||'KHÁC'].join(' '));
+  return (activeFilter==='all'||g.category===activeFilter)&&(!q||haystack.includes(q));
+ });
  $('statGames').textContent=String(games.length);
+ $('searchCount').textContent=rawQuery?(filtered.length+' kết quả'):(games.length+' mục khả dụng');
+ $('searchHint').textContent=rawQuery?'Kết quả phù hợp với từ khóa của bạn':'Tìm theo tên, mô tả hoặc nền tảng';
+ $('clearSearch').hidden=!rawQuery;
  const root=$('modCardsContainer');root.replaceChildren();
- if(!filtered.length){const e=document.createElement('div');e.className='mod-card';e.innerHTML='<div class="mod-body"><p class="mod-desc" style="display:block">Không tìm thấy game phù hợp.</p></div>';root.append(e);return}
+ if(!filtered.length){
+  const e=document.createElement('div');e.className='mod-card';
+  const body=document.createElement('div');body.className='mod-body';
+  const p=document.createElement('p');p.className='mod-desc';p.style.display='block';p.textContent='Không tìm thấy nội dung phù hợp. Hãy thử từ khóa khác hoặc xóa bộ lọc.';
+  const reset=document.createElement('button');reset.type='button';reset.className='search-empty-action';reset.textContent='XÓA TÌM KIẾM & BỘ LỌC';
+  reset.addEventListener('click',()=>{$('searchInput').value='';activeFilter='all';renderFilters();renderGames();$('searchInput').focus()});
+  body.append(p,reset);e.append(body);root.append(e);return;
+ }
  filtered.forEach(g=>{
   const cat=categories[g.category]||'KHÁC',url=safeURL(g.download_url||g.main_url||'');
   const card=document.createElement('article');card.className='mod-card';
@@ -1562,6 +1605,8 @@ async function loadGames(){
  }catch(err){console.error('GHOST HUB Supabase:',err);$('modCardsContainer').innerHTML='<div class="mod-card"><div class="mod-body"><p class="mod-desc" style="display:block">Không tải được thư viện. Kiểm tra quyền SELECT công khai của bảng games trong Supabase.</p></div></div>'}
 }
 $('searchInput').addEventListener('input',renderGames);
+$('clearSearch').addEventListener('click',()=>{$('searchInput').value='';renderGames();$('searchInput').focus()});
+$('searchInput').addEventListener('keydown',e=>{if(e.key==='Escape'&&e.currentTarget.value){e.currentTarget.value='';renderGames()}});
 $('categoryFilterBar').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;renderFilters();renderGames()});
 
 const lobbyStars=$('lobbyStars'),lobbyMeteors=$('lobbyMeteors');

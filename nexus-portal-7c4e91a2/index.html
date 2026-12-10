@@ -1309,6 +1309,25 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
  #section-games .search-meta{font-size:10px}
 }
 
+
+/* GHOST HUB search — rebuilt cleanly */
+#section-games .gh-search{display:block;width:100%;margin:14px 0 17px;padding:13px 14px 11px;border:1px solid rgba(142,157,255,.18);border-radius:16px;background:linear-gradient(135deg,rgba(18,23,43,.96),rgba(8,12,25,.98));box-shadow:0 9px 25px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035);box-sizing:border-box}
+#section-games .gh-search-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 1px 9px}
+#section-games .gh-search-title{color:#b9c5ff;font:700 10px/1.4 Inter,system-ui,sans-serif;letter-spacing:.1em}
+#section-games .gh-search-title i{color:#59658c;font-style:normal;padding:0 3px}
+#section-games .gh-search-total{flex:0 0 auto;color:#9eacda;font:600 10px/1.4 Inter,system-ui,sans-serif;white-space:nowrap}
+#section-games .gh-search-field{display:flex;align-items:center;gap:11px;width:100%;height:51px;padding:0 13px;border:1px solid rgba(148,163,184,.2);border-radius:12px;background:#080d1c;box-sizing:border-box;transition:border-color .18s,box-shadow .18s}
+#section-games .gh-search-field:focus-within{border-color:rgba(129,140,248,.85);box-shadow:0 0 0 3px rgba(99,102,241,.13)}
+#section-games .gh-search-glass{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:#a5b4fc;stroke-width:1.8;stroke-linecap:round}
+#section-games #searchInput{display:block;flex:1;min-width:0;width:0;height:100%;margin:0;padding:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#f1f5ff;font:500 14px/1.4 Inter,system-ui,sans-serif;-webkit-appearance:none;appearance:none}
+#section-games #searchInput::placeholder{color:#7f8ba7;opacity:1}
+#section-games #searchInput::-webkit-search-cancel-button{-webkit-appearance:none}
+#section-games .gh-search-clear{display:grid;place-items:center;flex:0 0 29px;width:29px;height:29px;padding:0;border:1px solid rgba(148,163,184,.18);border-radius:9px;background:rgba(99,102,241,.15);color:#dbe4ff;font:400 20px/1 Inter,sans-serif;cursor:pointer}
+#section-games .gh-search-clear[hidden]{display:none!important}
+#section-games .gh-search-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 2px 0;color:#7f8ba7;font:500 10px/1.4 Inter,system-ui,sans-serif}
+#section-games .gh-search-key{color:#626f96;font:700 8px/1.4 'JetBrains Mono',monospace;letter-spacing:.13em}
+@media(max-width:520px){#section-games .gh-search{margin:12px 0 14px;padding:11px 11px 10px;border-radius:14px}#section-games .gh-search-title{font-size:9px}#section-games .gh-search-total{font-size:9px}#section-games .gh-search-field{height:49px;gap:9px;padding:0 11px}#section-games #searchInput{font-size:16px}#section-games .gh-search-foot{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -1358,15 +1377,18 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
   <section class="section-block" id="section-games">
     <div class="section-kicker-pill">🎮 THƯ VIỆN GAME &amp; CLIENT</div>
     <h2 class="section-heading">Game &amp; Client</h2>
-    <div class="search-panel">
-      <label class="search-label" for="searchInput"><span>TÌM KIẾM THƯ VIỆN</span><span class="search-shortcut">GH / SEARCH</span></label>
-      <div class="search-wrap" role="search">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="searchInput" type="search" placeholder="Nhập tên game, ứng dụng hoặc từ khóa..." aria-label="Tìm game và ứng dụng" autocomplete="off" spellcheck="false">
-        <button id="clearSearch" class="search-clear" type="button" aria-label="Xóa nội dung tìm kiếm" title="Xóa tìm kiếm" hidden>×</button>
+    <section class="gh-search" aria-label="Tìm kiếm thư viện">
+      <div class="gh-search-heading">
+        <span class="gh-search-title">GAME &amp; CLIENT <i> / </i> TÌM KIẾM</span>
+        <span class="gh-search-total" id="searchCount" aria-live="polite">Đang tải…</span>
       </div>
-      <div class="search-meta"><span id="searchHint">Tìm theo tên hoặc mô tả</span><span id="searchCount" aria-live="polite">Đang tải thư viện…</span></div>
-    </div>
+      <div class="gh-search-field" role="search">
+        <svg class="gh-search-glass" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="searchInput" type="search" placeholder="Tìm game, ứng dụng..." aria-label="Tìm game và ứng dụng" autocomplete="off" spellcheck="false">
+        <button id="clearSearch" class="gh-search-clear" type="button" aria-label="Xóa tìm kiếm" title="Xóa" hidden>×</button>
+      </div>
+      <div class="gh-search-foot"><span id="searchHint">Tìm nhanh theo tên hoặc mô tả</span><span class="gh-search-key">GHOST HUB</span></div>
+    </section>
     <div class="filter-scroll" id="categoryFilterBar">
       <button class="filter-chip active" data-filter="all">TẤT CẢ</button>
       <button class="filter-chip" data-filter="adr">ANDROID</button>

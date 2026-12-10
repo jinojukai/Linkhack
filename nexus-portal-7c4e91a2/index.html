@@ -1546,7 +1546,7 @@ let games=[],activeFilter='all';
 function safeURL(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderFilters(){document.querySelectorAll('#categoryFilterBar [data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===activeFilter))}
-function normalizeSearch(value){return String(value??'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d').trim()}
+function normalizeSearch(value){return String(value??'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim()}
 function renderGames(){
  const rawQuery=$('searchInput').value.trim();
  const q=normalizeSearch(rawQuery);

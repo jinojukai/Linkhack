@@ -652,6 +652,7 @@ if(wallSurface){
 
 function finishIntro(){
   if(!introScreen) return;
+  if(window.NexusMusic) window.NexusMusic.startMain();
   introScreen.classList.add("finished");
   setTimeout(()=>{
     if(introScreen.isConnected) introScreen.remove();
@@ -662,6 +663,7 @@ if(introScreen && enterGame){
   enterGame.addEventListener("click",()=>{
     if(introStarted) return;
     introStarted = true;
+    if(window.NexusMusic) window.NexusMusic.startLobby();
 
     enterGame.disabled = true;
     introScreen.classList.add("cracking");
@@ -891,8 +893,35 @@ await loadGames();
   audio.addEventListener("pause",() => {playBtn.textContent="▶";playBtn.setAttribute("aria-label","Phát nhạc");});
   audio.addEventListener("ended",() => loadTrack(active+1,true));
   audio.addEventListener("error",() => {artist.textContent="Bài này tạm không khả dụng · thử bài kế tiếp";});
+  function startLobby(){
+    active = 0;
+    audio.src = tracks[0].src;
+    title.textContent = "Glacier Drop";
+    artist.textContent = "EDM · Lobby music · Otomusu";
+    renderPlaylist();
+    audio.play().then(() => {
+      playBtn.textContent = "Ⅱ";
+      playBtn.setAttribute("aria-label","Tạm dừng nhạc");
+    }).catch(() => {
+      artist.textContent = "Chạm VÀO GAME để bật nhạc lobby";
+    });
+  }
+  function startMain(){
+    loadTrack(1,true);
+  }
+  window.NexusMusic = {startLobby,startMain};
   renderPlaylist();
   loadTrack(0,false);
+  // Try autoplay; browsers may require a user gesture before sound can start.
+  audio.play().catch(() => {
+    const unlock = () => {
+      startLobby();
+      document.removeEventListener("pointerdown",unlock);
+      document.removeEventListener("keydown",unlock);
+    };
+    document.addEventListener("pointerdown",unlock,{once:true});
+    document.addEventListener("keydown",unlock,{once:true});
+  });
 })();
 </script>
 

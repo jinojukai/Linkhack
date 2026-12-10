@@ -1157,13 +1157,69 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
 @media(max-width:520px){.lobby-topline,.lobby-bottomline{font-size:7px;letter-spacing:.1em}.lobby-emblem{margin-bottom:22px}.lobby-subtitle{font-size:8px;letter-spacing:.18em}.lobby-core{width:210px}.enter-btn{min-width:210px}.lobby-grid{background-size:38px 38px}}
 @media(prefers-reduced-motion:reduce){.lobby-nebula,.lobby-grid,.lobby-orbit,.lobby-core,.lobby-core:before,.lobby-core:after,.lobby-star,.lobby-meteor,.enter-welcome,.enter-title,.enter-btn:before,.lobby-equalizer i{animation:none!important}.enter-gate,.enter-btn{transition:none!important}}
 
+
+/* ===== Multiverse gate: layered dimensions and portal rifts ===== */
+.lobby-multiverse{position:absolute;inset:0;pointer-events:none;perspective:1000px;overflow:hidden}
+.dimension{position:absolute;width:clamp(130px,22vw,260px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(165,180,252,.24);background:radial-gradient(circle at 36% 32%,rgba(165,180,252,.2),rgba(79,70,229,.08) 34%,rgba(3,7,18,.05) 66%,transparent 70%);box-shadow:inset -18px -14px 42px rgba(3,7,18,.75),0 0 48px rgba(99,102,241,.12);filter:saturate(1.15)}
+.dimension:before,.dimension:after{content:"";position:absolute;inset:-12%;border:1px solid rgba(129,140,248,.2);border-radius:50%;transform:rotateX(68deg);box-shadow:0 0 22px rgba(129,140,248,.1)}
+.dimension:after{inset:12%;border-color:rgba(103,232,249,.22);transform:rotateY(68deg)}
+.dimension span{position:absolute;top:15%;left:18%;font:600 9px 'JetBrains Mono',monospace;letter-spacing:.2em;color:rgba(199,210,254,.65)}
+.dimension-a{left:5%;top:22%;animation:dimensionFloatA 13s ease-in-out infinite}
+.dimension-b{right:7%;top:17%;width:clamp(110px,17vw,205px);filter:hue-rotate(48deg);animation:dimensionFloatB 16s ease-in-out infinite}
+.dimension-c{right:19%;bottom:-20%;width:clamp(140px,24vw,280px);filter:hue-rotate(105deg);animation:dimensionFloatA 19s ease-in-out infinite reverse}
+.rift{position:absolute;width:clamp(80px,15vw,170px);height:clamp(125px,23vw,245px);border:2px solid rgba(165,180,252,.48);border-radius:50%;transform:rotate(28deg) skewY(-12deg);box-shadow:0 0 14px rgba(129,140,248,.45),inset 0 0 25px rgba(129,140,248,.28),0 0 70px rgba(99,102,241,.18);opacity:.45;animation:riftPulse 7s ease-in-out infinite}
+.rift:before,.rift:after{content:"";position:absolute;inset:8%;border:1px solid rgba(103,232,249,.45);border-radius:50%;transform:rotate(14deg);filter:blur(.2px)}
+.rift:after{inset:19%;border-color:rgba(196,181,253,.55);transform:rotate(-22deg)}
+.rift-a{left:10%;bottom:10%}.rift-b{right:11%;top:24%;transform:rotate(-34deg) skewY(10deg);animation-delay:-2s;filter:hue-rotate(70deg)}.rift-c{left:47%;top:8%;width:72px;height:112px;opacity:.25;animation-delay:-4s;filter:hue-rotate(150deg)}
+.multiverse-label{position:absolute;font:600 8px 'JetBrains Mono',monospace;letter-spacing:.2em;color:rgba(165,180,252,.45);text-shadow:0 0 12px rgba(129,140,248,.6)}
+.label-a{left:7%;top:18%}.label-b{right:8%;top:14%}.label-c{right:14%;bottom:17%}
+.lobby-core{z-index:1;background:radial-gradient(circle,rgba(99,102,241,.1),transparent 68%);backdrop-filter:blur(1px)}
+.lobby-center{z-index:4}
+@keyframes dimensionFloatA{0%,100%{transform:translate3d(0,0,0) rotate(-12deg)}50%{transform:translate3d(18px,-22px,0) rotate(8deg)}}
+@keyframes dimensionFloatB{0%,100%{transform:translate3d(0,0,0) rotate(16deg)}50%{transform:translate3d(-22px,18px,0) rotate(-9deg)}}
+@keyframes riftPulse{0%,100%{opacity:.24;filter:brightness(.8)}50%{opacity:.75;filter:brightness(1.7)}}
+/* ===== Restore and polish the music player UI ===== */
+#musicDock{position:relative;display:block;box-sizing:border-box;width:calc(100% - 32px);max-width:720px;margin:34px auto 28px;padding:16px;border:1px solid rgba(129,140,248,.24);border-radius:20px;background:linear-gradient(145deg,rgba(18,23,42,.96),rgba(9,12,24,.97));color:#e8edff;opacity:1;box-shadow:0 18px 55px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.05);backdrop-filter:blur(18px);font-family:Inter,sans-serif}
+#musicDock *{box-sizing:border-box}
+#musicDock .music-main{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center}
+#musicDock .music-art{grid-row:1;grid-column:1;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:26px;color:#dbeafe;background:radial-gradient(circle at 30% 20%,#818cf8,#312e81 65%,#111827);box-shadow:0 0 28px rgba(99,102,241,.3)}
+#musicDock .music-meta{grid-row:1;grid-column:2;min-width:0;display:flex;flex-direction:column;gap:5px}
+#musicDock .music-meta strong{font-size:14px;line-height:1.35;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#musicDock .music-meta small{font-size:11px;line-height:1.4;color:#9ba9c7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#musicDock .music-controls{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:4px}
+#musicDock .music-btn{min-height:38px;min-width:40px;padding:0 12px;border-radius:11px;border:1px solid rgba(148,163,184,.2);background:rgba(30,41,70,.75);color:#e0e7ff;font:700 12px Inter,sans-serif;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+#musicDock .music-btn:hover{background:rgba(79,70,229,.45);border-color:rgba(165,180,252,.55);transform:translateY(-1px)}
+#musicDock .music-btn.play{width:44px;height:42px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border:0;color:white;box-shadow:0 5px 18px rgba(99,102,241,.3)}
+#musicDock #musicToggle{margin-left:auto;padding-inline:15px}
+#musicDock .music-progress{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:10px;margin-top:14px;color:#9caed0;font:11px 'JetBrains Mono',monospace}
+#musicDock #musicSeek{width:100%;height:5px;accent-color:#8b8bff;cursor:pointer}
+#musicDock #musicPlaylist{display:none;grid-template-columns:1fr;gap:7px;margin-top:14px;max-height:210px;overflow:auto}
+#musicDock #musicPlaylist.open{display:grid}
+#musicDock .music-track{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 9px;align-items:center;width:100%;padding:10px 12px;border-radius:11px;border:1px solid rgba(148,163,184,.12);background:rgba(30,41,59,.5);color:#e2e8f0;text-align:left;cursor:pointer}
+#musicDock .music-track span{grid-row:1/3;color:#9da8ff;font:700 11px 'JetBrains Mono',monospace}
+#musicDock .music-track strong{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#musicDock .music-track small{font-size:10px;color:#94a3b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#musicDock .music-track.active{border-color:rgba(129,140,248,.55);background:rgba(79,70,229,.18)}
+#musicDock .music-credit{margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.12);font-size:10px;line-height:1.5;color:#8190ad}
+#musicDock .music-credit a{color:#a5b4fc;text-decoration:none}
+#musicDock .music-credit a:hover{text-decoration:underline}
+.site-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:28px 0 12px;border-top:1px solid rgba(148,163,184,.13);color:#94a3b8}
+.site-footer>div{min-width:0}.site-footer p{margin:6px 0 0;font-size:12px;letter-spacing:.04em}
+.site-footer .drawer-link{padding:12px 16px;border:1px solid rgba(148,163,184,.18);border-radius:12px;background:rgba(30,41,59,.45);color:#e2e8f0}
+@media(max-width:520px){#musicDock{width:calc(100% - 24px);margin:26px auto 22px;padding:14px;border-radius:17px}#musicDock .music-main{grid-template-columns:46px minmax(0,1fr);gap:10px}#musicDock .music-art{width:46px;height:46px}#musicDock .music-meta strong{font-size:13px}#musicDock .music-controls{gap:6px}#musicDock .music-btn{min-width:36px;padding:0 10px}#musicDock .music-progress{gap:7px;font-size:10px}.site-footer{justify-content:center;text-align:center}.site-footer .drawer-link{width:100%}.dimension-a{left:-18%;top:24%}.dimension-b{right:-18%;top:18%}.dimension-c{right:2%;bottom:-18%}.rift-a{left:-12%}.rift-b{right:-12%}}
+@media(prefers-reduced-motion:reduce){.dimension,.rift{animation:none!important}}
+
 </style>
 </head>
 <body>
 <div class="enter-gate" id="enterGate">
   <div class="lobby-cosmos" aria-hidden="true">
     <div class="lobby-nebula nebula-one"></div><div class="lobby-nebula nebula-two"></div>
-    <div class="lobby-grid"></div><div class="lobby-orbit orbit-one"></div><div class="lobby-orbit orbit-two"></div>
+    <div class="lobby-grid"></div><div class="lobby-multiverse" aria-hidden="true">
+      <div class="dimension dimension-a"><span>01</span></div><div class="dimension dimension-b"><span>02</span></div><div class="dimension dimension-c"><span>03</span></div>
+      <div class="rift rift-a"></div><div class="rift rift-b"></div><div class="rift rift-c"></div>
+      <div class="multiverse-label label-a">EARTH // PRIME</div><div class="multiverse-label label-b">VOID // 07</div><div class="multiverse-label label-c">NEXUS // ∞</div>
+    </div><div class="lobby-orbit orbit-one"></div><div class="lobby-orbit orbit-two"></div>
     <div class="lobby-core"><span>GH</span></div><div class="lobby-stars" id="lobbyStars"></div>
     <div class="lobby-meteors" id="lobbyMeteors"></div>
   </div>

@@ -893,35 +893,32 @@ await loadGames();
   audio.addEventListener("pause",() => {playBtn.textContent="▶";playBtn.setAttribute("aria-label","Phát nhạc");});
   audio.addEventListener("ended",() => loadTrack(active+1,true));
   audio.addEventListener("error",() => {artist.textContent="Bài này tạm không khả dụng · thử bài kế tiếp";});
+  // Lobby theme: phát ngay trong thao tác nhấn VÀO GAME để tương thích
+  // chính sách autoplay của trình duyệt (không thể ép phát có tiếng khi chưa tương tác).
   function startLobby(){
     active = 0;
-    audio.src = tracks[0].src;
-    title.textContent = "Glacier Drop";
-    artist.textContent = "EDM · Lobby music · Otomusu";
+    const track = tracks[0];
+    audio.pause();
+    audio.src = track.src;
+    audio.load();
+    title.textContent = track.title;
+    artist.textContent = track.genre + " · Lobby music · Otomusu";
+    seek.value = "0";
+    currentTime.textContent = "0:00";
+    duration.textContent = "--:--";
     renderPlaylist();
-    audio.play().then(() => {
-      playBtn.textContent = "Ⅱ";
-      playBtn.setAttribute("aria-label","Tạm dừng nhạc");
-    }).catch(() => {
-      artist.textContent = "Chạm VÀO GAME để bật nhạc lobby";
+    audio.play().catch(() => {
+      artist.textContent = "Không phát được bài lobby · thử nút Play";
     });
   }
   function startMain(){
+    // Chuyển sang playlist EDM khi vào thư viện chính.
     loadTrack(1,true);
   }
   window.NexusMusic = {startLobby,startMain};
   renderPlaylist();
-  loadTrack(0,false);
-  // Try autoplay; browsers may require a user gesture before sound can start.
-  audio.play().catch(() => {
-    const unlock = () => {
-      startLobby();
-      document.removeEventListener("pointerdown",unlock);
-      document.removeEventListener("keydown",unlock);
-    };
-    document.addEventListener("pointerdown",unlock,{once:true});
-    document.addEventListener("keydown",unlock,{once:true});
-  });
+  // Không gọi audio.play() lúc tải trang: trình duyệt thường chặn autoplay có tiếng.
+  // Nhạc lobby sẽ bắt đầu ngay khi người dùng nhấn nút VÀO GAME.
 })();
 </script>
 

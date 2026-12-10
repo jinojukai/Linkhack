@@ -777,7 +777,7 @@ document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",(
  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
  btn.classList.add("active");activeFilter=btn.dataset.filter;render();
 }));
-await loadGames();
+loadGames();
 </script>
 
 <!-- BUILT-IN MUSIC PLAYER -->
@@ -807,16 +807,16 @@ await loadGames();
     </div>
   </div>
 
-  <div class="music-credit">Nhạc từ Wikimedia Commons. Ghi công: Waterflame (CC BY-SA 3.0), DarkNexal (CC BY 3.0), Kevin MacLeod (CC BY 3.0). <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Nguồn nhạc & giấy phép</a>.</div>
+  <div class="music-credit">Nhạc MP3: Waterflame; Kevin MacLeod (CC BY 3.0). <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Nguồn nhạc & giấy phép</a>.</div>
   <audio id="musicAudio" preload="none"></audio>
 </aside>
 <script>
 (() => {
   const tracks = [
-    {title:"Electroman Adventures V3",genre:"EDM · Waterflame · CC BY-SA 3.0",src:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Electroman_Adventures_V3_by_Waterflame.mp3"},
-    {title:"Cyberstories",genre:"Cyberpunk EDM · DarkNexal · CC BY 3.0",src:"https://commons.wikimedia.org/wiki/Special:Redirect/file/DarkNexal_-_Cyberstories.opus"},
-    {title:"Truth (Midtempo Bass)",genre:"Midtempo Bass · DarkNexal · CC BY 3.0",src:"https://commons.wikimedia.org/wiki/Special:Redirect/file/DarkNexal_-_Truth_%28Midtempo-Bass%29.opus"},
-    {title:"Ultra Polka",genre:"Electronic · Kevin MacLeod · CC BY 3.0",src:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Ultra_Polka_%28ISRC_USUAN1500069%29.mp3"}
+    {title:"Electroman Adventures V3",genre:"EDM · Waterflame · MP3",src:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Electroman_Adventures_V3_by_Waterflame.mp3"},
+    {title:"Cipher",genre:"Electronica · Kevin MacLeod · CC BY 3.0 · MP3",src:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cipher2.mp3"},
+    {title:"What Is Love",genre:"Synth · Kevin MacLeod · CC BY 3.0 · MP3",src:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/What%20Is%20Love.mp3"},
+    {title:"Ultra Polka",genre:"Electronic · Kevin MacLeod · CC BY 3.0 · MP3",src:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Ultra_Polka_%28ISRC_USUAN1500069%29.mp3"}
   ];;
   const audio = document.getElementById("musicAudio");
   const title = document.getElementById("musicTitle");
@@ -872,6 +872,7 @@ await loadGames();
     }
   }
   playBtn.addEventListener("click",() => {
+    audio.muted = false;
     if(!audio.src) loadTrack(active,false);
     if(audio.paused){
       audio.play().then(() => {playBtn.textContent="Ⅱ";playBtn.setAttribute("aria-label","Tạm dừng nhạc");})
@@ -957,22 +958,19 @@ await loadGames();
     audio.pause();
     audio.src = track.src;
     audio.loop = false;
-    audio.muted = true; // Autoplay im lặng được trình duyệt cho phép ở lobby.
+    audio.muted = false;
     audio.load();
     title.textContent = track.title;
-    artist.textContent = track.genre + " · Lobby music";
+    artist.textContent = track.genre + " · Nhấn VÀO GAME hoặc Play để nghe";
     seek.value = "0";
     currentTime.textContent = "0:00";
     duration.textContent = "--:--";
     renderPlaylist();
-    audio.play().catch(() => {
-      artist.textContent = "Nhấn VÀO GAME để bật nhạc lobby";
-    });
   }
   function unlockLobbySound(){
     audio.muted = false;
     if(audio.paused) audio.play().catch(() => {
-      artist.textContent = "Nhấn Play để phát nhạc";
+      artist.textContent = "Chưa phát được · nhấn Play hoặc chọn bài khác";
     });
   }
   function startMain(){

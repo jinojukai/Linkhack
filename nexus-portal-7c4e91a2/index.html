@@ -5,19 +5,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b14">
-<title>NEXUS | Game Library</title>
+<title>GHOST HUB | Game Library</title>
 <script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>
 
 <style>
 :root{
-  --bg:#080b14;
-  --panel:#111827;
-  --panel2:#172238;
-  --cyan:#35e6ff;
-  --purple:#9875ff;
+  --bg:#080711;
+  --panel:#151126;
+  --panel2:#211936;
+  --cyan:#a78bfa;
+  --purple:#5ee7ff;
   --text:#f4f7ff;
-  --muted:#91a0b8;
-  --border:#263249;
+  --muted:#aaa3c2;
+  --border:#34284b;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -514,6 +514,62 @@ footer strong{color:var(--cyan);letter-spacing:2px}
 .music-credit a{color:#35e6ff;text-decoration:underline}
 @media(max-width:520px){#musicDock{left:8px;right:8px;bottom:8px}.music-main{gap:8px;padding:10px}.music-art{width:38px;height:38px;flex-basis:38px}.music-controls{gap:4px}.music-btn{width:29px;height:29px}.music-btn.play{width:35px;height:35px}#musicToggle{padding:0 7px;font-size:10px}}
 
+
+/* GHOST HUB visual refresh inspired by the reference portal */
+body{
+ background:
+  radial-gradient(ellipse at 15% 0%,#42236b55,transparent 42%),
+  radial-gradient(ellipse at 88% 18%,#123f6550,transparent 38%),
+  #080711;
+}
+#introScreen{
+ background:
+  radial-gradient(ellipse at 50% 42%,#44216a 0%,transparent 56%),
+  linear-gradient(145deg,#171025,#070610 78%);
+}
+.wall-tile{
+ background:linear-gradient(145deg,#38234f,#111020 75%);
+ border-color:#72529a66;
+ box-shadow:inset 0 0 25px #a78bfa18;
+}
+.wall-light{background:#a78bfa;opacity:.16}
+.intro-status{color:#c4a7ff}
+.status-dot{background:#c4a7ff;box-shadow:0 0 12px #c4a7ff}
+.nexus-logo{
+ color:#f7f2ff;
+ text-shadow:0 0 12px #a78bfa,0 0 42px #a78bfa88;
+ letter-spacing:clamp(5px,1.5vw,15px);
+}
+.nexus-line{background:#a78bfa;box-shadow:0 0 18px #a78bfa}
+.intro-subtitle{color:#c5b7db}
+#enterGame{
+ border-color:#a78bfa;background:#a78bfa1a;color:#d9c8ff;
+ box-shadow:0 0 20px #a78bfa20;
+}
+#enterGame:hover{color:#100b1a;background:#c4a7ff;box-shadow:0 0 35px #a78bfa}
+.wall-cracks{filter:drop-shadow(0 0 8px #a78bfa)}
+.wall-cracks path{stroke:#c4a7ff}
+.logo,.eyebrow,.cyan,footer strong{color:#c4a7ff}
+.logo{text-shadow:0 0 20px #a78bfa66}
+.hero h1 span{background:linear-gradient(90deg,#c4a7ff,#5ee7ff);background-clip:text}
+.hero a,.primary{background:linear-gradient(100deg,#a78bfa,#5ee7ff);color:#100b1a}
+.search input:focus,.filter.active,.filter:hover{border-color:#a78bfa;color:#d7c4ff}
+.filter.active,.filter:hover{background:#a78bfa16}
+.card:hover{border-color:#a78bfa99}
+.tag{color:#c4a7ff;border-color:#a78bfa55}
+#musicDock{border-color:#a78bfa77;box-shadow:0 12px 45px #0009,0 0 24px #a78bfa18}
+.music-art{background:linear-gradient(135deg,#38245c,#174c66)}
+.music-btn.play{background:#c4a7ff;color:#100b1a}
+.music-btn:hover{border-color:#c4a7ff}
+#musicSeek{accent-color:#c4a7ff}
+.music-track:hover,.music-track.active{background:#a78bfa18;color:#c4a7ff}
+.music-credit a{color:#c4a7ff}
+.hero{padding-top:78px}
+.hero .eyebrow{letter-spacing:4px}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 
@@ -528,19 +584,19 @@ footer strong{color:var(--cyan);letter-spacing:2px}
   <div class="wall-content">
     <div class="intro-status">
       <span class="status-dot"></span>
-      NEXUS SYSTEM ONLINE
+      GHOST HUB SYSTEM ONLINE
     </div>
 
-    <div class="nexus-logo">NEXUS</div>
+    <div class="nexus-logo">GHOST</div>
     <div class="nexus-line"></div>
 
-    <p class="intro-subtitle">ENTER THE UNKNOWN WORLD</p>
+    <p class="intro-subtitle">WELCOME TO GHOST HUB</p>
 
     <button id="enterGame" type="button">
-      VÀO GAME <span>→</span>
+      VÀO TRANG <span>→</span>
     </button>
 
-    <div class="intro-footer">A NEW WORLD IS WAITING</div>
+    <div class="intro-footer">GHOST HUB • OFFICIAL PORTAL</div>
   </div>
 
   <svg class="wall-cracks" viewBox="0 0 1000 700"
@@ -559,23 +615,23 @@ footer strong{color:var(--cyan);letter-spacing:2px}
 
 <!-- LIBRARY -->
 <nav class="nav">
-  <a href="#" class="logo">NEXUS</a>
+  <a href="#" class="logo">GHOST HUB</a>
 </nav>
 
 <header class="hero">
-  <div class="eyebrow">THE ULTIMATE GAME COLLECTION</div>
-  <h1>DISCOVER <span>NEXUS</span></h1>
+  <div class="eyebrow">GHOST HUB // GAME COLLECTION</div>
+  <h1>DISCOVER <span>GHOST HUB</span></h1>
   <p>
     Khám phá thư viện game, truy cập liên kết chính
     hoặc tải game từ nguồn được cung cấp.
   </p>
-  <a href="#library">KHÁM PHÁ THƯ VIỆN ↓</a>
+  <a href="#library">KHÁM PHÁ GHOST HUB ↓</a>
 </header>
 
 <main class="container" id="library">
   <div class="heading">
     <div>
-      <h2>GAME <span class="cyan">LIBRARY</span></h2>
+      <h2>GHOST <span class="cyan">LIBRARY</span></h2>
       <p>Chọn game và truy cập liên kết bạn cần</p>
     </div>
     <span class="count" id="count">00 GAMES</span>
@@ -598,9 +654,9 @@ footer strong{color:var(--cyan);letter-spacing:2px}
   <section class="grid" id="games"></section>
 
   <section class="info">
-    <h3>✦ ABOUT NEXUS</h3>
+    <h3>✦ ABOUT GHOST HUB</h3>
     <p>
-      NEXUS là thư viện liên kết game độc lập.
+      GHOST HUB là trung tâm liên kết và thư viện nội dung độc lập.
       Hãy kiểm tra nguồn tải, quyền phân phối và độ an toàn
       của tệp trước khi tải xuống. NEXUS không lưu trữ
       các tệp game từ những máy chủ bên ngoài.
@@ -609,8 +665,8 @@ footer strong{color:var(--cyan);letter-spacing:2px}
 </main>
 
 <footer>
-  <strong>NEXUS GAMING HUB</strong>
-  <span>© 2026 NEXUS · VERSION 2.0</span>
+  <strong>GHOST HUB</strong>
+  <span>© 2026 GHOST HUB · VERSION 2.1</span>
 </footer>
 
 <script type="module">
@@ -770,7 +826,7 @@ loadGames();
 </script>
 
 <!-- BUILT-IN MUSIC PLAYER -->
-<aside id="musicDock" aria-label="Trình phát nhạc NEXUS">
+<aside id="musicDock" aria-label="Trình phát nhạc GHOST HUB">
   <div class="music-main">
     <div class="music-art" aria-hidden="true">♫</div>
     <div class="music-meta"><strong id="musicTitle">Glacier Drop</strong><small id="musicArtist">EDM · Otomusu</small></div>

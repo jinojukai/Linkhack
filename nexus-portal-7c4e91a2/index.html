@@ -1591,7 +1591,7 @@ const $=id=>document.getElementById(id);
 const categories={adr:'ANDROID',ios:'IOS',pc:'PC',other:'KHÁC'};
 let games=[],activeFilter='all';
 function safeURL(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
-function gatewayURL(value){const target=safeURL(value);if(!target||!target.startsWith('https://'))return '';return 'https://jinojukai.github.io/GHOST_LINK/?url='+encodeURIComponent(target)}
+function gatewayURL(value){const target=safeURL(value);if(!target||!target.startsWith('https://'))return '';const quick=new URL('https://vuotnhanh.com/st');quick.searchParams.set('api','010bfc56-c2f5-464d-92a3-fb98e146adbd');quick.searchParams.set('url',target);return quick.toString()}
 function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderFilters(){document.querySelectorAll('#categoryFilterBar [data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===activeFilter))}
 function normalizeSearch(value){return String(value??'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim()}

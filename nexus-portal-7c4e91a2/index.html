@@ -1209,6 +1209,61 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
 @media(max-width:520px){#musicDock{width:calc(100% - 24px);margin:26px auto 22px;padding:14px;border-radius:17px}#musicDock .music-main{grid-template-columns:46px minmax(0,1fr);gap:10px}#musicDock .music-art{width:46px;height:46px}#musicDock .music-meta strong{font-size:13px}#musicDock .music-controls{gap:6px}#musicDock .music-btn{min-width:36px;padding:0 10px}#musicDock .music-progress{gap:7px;font-size:10px}.site-footer{justify-content:center;text-align:center}.site-footer .drawer-link{width:100%}.dimension-a{left:-18%;top:24%}.dimension-b{right:-18%;top:18%}.dimension-c{right:2%;bottom:-18%}.rift-a{left:-12%}.rift-b{right:-12%}}
 @media(prefers-reduced-motion:reduce){.dimension,.rift{animation:none!important}}
 
+
+/* ===== MULTIVERSE AWAKENING: complete portal animation ===== */
+.lobby-cosmos{background:
+ radial-gradient(ellipse at 50% 52%,rgba(93,53,190,.22),transparent 24%),
+ radial-gradient(ellipse at 82% 22%,rgba(0,151,255,.22),transparent 34%),
+ radial-gradient(ellipse at 12% 75%,rgba(214,40,190,.17),transparent 34%),
+ radial-gradient(ellipse at 50% 110%,rgba(34,211,238,.18),transparent 36%),
+ #03040b}
+.lobby-cosmos:before{content:"";position:absolute;inset:-20%;pointer-events:none;background:conic-gradient(from 0deg at 50% 49%,transparent 0 8%,rgba(87,80,255,.12) 12%,transparent 18% 31%,rgba(0,217,255,.12) 38%,transparent 44% 61%,rgba(255,57,205,.1) 69%,transparent 76%);filter:blur(24px);animation:universeRotate 48s linear infinite}
+.lobby-cosmos:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 25%,rgba(0,0,0,.15) 62%,rgba(0,0,0,.75) 100%),linear-gradient(0deg,rgba(4,5,16,.3),transparent 28%,transparent 72%,rgba(4,5,16,.28)}
+.lobby-multiverse{z-index:1}
+.dimension{transform-style:preserve-3d;will-change:transform;box-shadow:inset -22px -18px 45px rgba(0,0,0,.7),0 0 60px rgba(90,90,255,.22),0 0 120px rgba(0,195,255,.08)}
+.dimension:before{animation:dimensionOrbit 22s linear infinite}
+.dimension:after{animation:dimensionOrbit 16s linear infinite reverse}
+.rift{border-width:2px;will-change:transform,opacity;filter:drop-shadow(0 0 12px rgba(129,140,248,.65))}
+.rift:before{animation:riftSpin 9s linear infinite}
+.rift:after{animation:riftSpin 6s linear infinite reverse}
+.lobby-core{width:clamp(190px,34vw,340px);border-color:rgba(196,181,253,.3);background:radial-gradient(circle,rgba(103,232,249,.12),rgba(99,102,241,.06) 38%,transparent 70%);box-shadow:0 0 28px rgba(129,140,248,.28),0 0 95px rgba(99,102,241,.24),inset 0 0 75px rgba(129,140,248,.2);will-change:transform}
+.lobby-core:before{border:2px solid transparent;border-top-color:#a5b4fc;border-bottom-color:#22d3ee;box-shadow:0 0 18px rgba(129,140,248,.4);animation:coreSpin 13s linear infinite}
+.lobby-core:after{border:2px solid transparent;border-left-color:#f0abfc;border-right-color:#67e8f9;box-shadow:0 0 20px rgba(34,211,238,.28)}
+.lobby-core span{color:rgba(224,231,255,.17);text-shadow:0 0 35px rgba(129,140,248,.8),0 0 90px rgba(34,211,238,.3)}
+.orbit-one{animation:orbitSpinA 28s linear infinite}
+.orbit-two{animation:orbitSpinB 36s linear infinite}
+.lobby-grid{opacity:.24;background-size:48px 48px;filter:drop-shadow(0 0 5px rgba(99,102,241,.18))}
+.lobby-star{will-change:opacity,transform}
+.lobby-meteor{height:2px;border-radius:50%;filter:drop-shadow(0 0 5px #67e8f9)}
+.lobby-center{animation:lobbyFloat 7s ease-in-out infinite}
+.lobby-emblem{animation:emblemGlow 4s ease-in-out infinite}
+.enter-title{text-shadow:0 0 18px rgba(165,180,252,.45),0 0 55px rgba(99,102,241,.48),0 0 100px rgba(34,211,238,.15)}
+.enter-btn{border-radius:999px;background:linear-gradient(110deg,rgba(49,46,129,.88),rgba(8,47,73,.88));box-shadow:0 0 24px rgba(99,102,241,.32),inset 0 0 18px rgba(129,140,248,.15)}
+.enter-btn:after{content:"";position:absolute;inset:-5px;border:1px solid rgba(165,180,252,.28);border-radius:inherit;animation:buttonHalo 2.6s ease-out infinite}
+.enter-gate.launching{pointer-events:none}
+.enter-gate.launching .lobby-core{animation:portalExpand 1.65s cubic-bezier(.2,.7,.1,1) forwards}
+.enter-gate.launching .lobby-core:before{animation-duration:1s}
+.enter-gate.launching .lobby-multiverse,.enter-gate.launching .lobby-orbit{animation:warpSpin 1.6s ease-in forwards}
+.enter-gate.launching .lobby-center{animation:launchText 1.05s ease-in forwards}
+.enter-gate.launching .lobby-cosmos:before{animation:universeFlash 1.5s ease-in forwards}
+.enter-gate.launching .lobby-stars{animation:starWarp 1.25s ease-in forwards}
+.enter-gate.hidden{opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s}
+@keyframes universeRotate{to{transform:rotate(360deg) scale(1.08)}}
+@keyframes dimensionOrbit{to{transform:rotateX(68deg) rotateZ(360deg)}}
+@keyframes riftSpin{to{transform:rotate(360deg) scale(1.08)}}
+@keyframes orbitSpinA{to{transform:translate(-50%,-50%) rotate(336deg)}}
+@keyframes orbitSpinB{to{transform:translate(-50%,-50%) rotate(-302deg)}}
+@keyframes lobbyFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes emblemGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(129,140,248,.25))}50%{filter:drop-shadow(0 0 20px rgba(103,232,249,.55))}}
+@keyframes buttonHalo{0%{transform:scale(.96);opacity:.65}100%{transform:scale(1.18);opacity:0}}
+@keyframes portalExpand{0%{transform:translate(-50%,-50%) scale(1);filter:brightness(1)}55%{transform:translate(-50%,-50%) scale(1.65);filter:brightness(2.2)}100%{transform:translate(-50%,-50%) scale(5.5);filter:brightness(4)}}
+@keyframes warpSpin{to{transform:scale(1.8) rotate(150deg);opacity:0;filter:blur(8px)}}
+@keyframes launchText{to{transform:scale(.65) translateY(18px);opacity:0;filter:blur(12px)}}
+@keyframes universeFlash{0%{opacity:1}40%{opacity:.3}65%{opacity:1;filter:brightness(2.8)}100%{opacity:0}}
+@keyframes starWarp{to{transform:scale(2.4);opacity:0;filter:blur(3px)}}
+@media(max-width:520px){.lobby-core{width:230px}.dimension{opacity:.7}.rift{opacity:.32}.lobby-center{max-width:94vw}.enter-title{font-size:clamp(39px,12vw,68px)}.lobby-subtitle{letter-spacing:.14em}}
+@media(prefers-reduced-motion:reduce){.lobby-cosmos:before,.dimension:before,.dimension:after,.rift:before,.rift:after,.orbit-one,.orbit-two,.lobby-center,.lobby-emblem,.enter-btn:after{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1517,10 +1572,15 @@ if(lobbyStars&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
 
 $('enterBtn').addEventListener('click',()=>{
   const gate=$('enterGate'),btn=$('enterBtn');
-  btn.classList.add('burst');gate.classList.add('welcoming');
-  gate.classList.add('hidden');
-  setTimeout(()=>gate?.remove(),900);
+  if(!gate||gate.classList.contains('launching'))return;
+  btn.classList.add('burst');
+  gate.classList.add('launching');
   if(window.NexusMusic)window.NexusMusic.unlockLobbySound();
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(()=>{
+    gate.classList.add('hidden');
+    setTimeout(()=>gate?.remove(),700);
+  },reduced?0:1050);
 });
 $('menuOpen').addEventListener('click',()=>$('drawerBackdrop').classList.add('open'));
 $('drawerClose').addEventListener('click',()=>$('drawerBackdrop').classList.remove('open'));

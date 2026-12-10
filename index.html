@@ -861,7 +861,7 @@ await loadGames();
   document.getElementById("musicNext").addEventListener("click",() => loadTrack(active+1,true));
   toggle.addEventListener("click",() => {
     const open = playlist.classList.toggle("open");
-    toggle.textContent = open ? "ẨẨN LIST" : "♫ LIST";
+    toggle.textContent = open ? "ẨN LIST" : "♫ LIST";
     toggle.setAttribute("aria-expanded",String(open));
   });
   audio.addEventListener("loadedmetadata",() => {duration.textContent=clock(audio.duration);});

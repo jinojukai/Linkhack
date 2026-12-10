@@ -1284,6 +1284,31 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
 .search-empty-action{margin-top:10px;padding:9px 13px;border:1px solid rgba(129,140,248,.32);border-radius:10px;background:rgba(79,70,229,.16);color:#c7d2fe;font-weight:700;cursor:pointer}
 @media(max-width:520px){.search-panel{margin:15px 0 13px;padding:12px;border-radius:16px}.search-wrap{min-height:50px;padding:0 11px}.search-label{font-size:8px}.search-meta{font-size:8px}.search-shortcut{font-size:7px}#searchInput{font-size:12px}}
 
+
+/* Search bar refinement v2 — compact, clear and mobile-first */
+#section-games .search-panel{margin:16px 0 18px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+#section-games .search-panel:before{display:none}
+#section-games .search-label{margin:0 2px 8px;color:#aebcff;font:700 10px/1.4 Inter,system-ui,sans-serif;letter-spacing:.12em}
+#section-games .search-shortcut{display:none}
+#section-games .search-wrap{width:100%;min-height:56px;gap:11px;padding:0 15px;border:1px solid rgba(148,163,184,.24);border-radius:16px;background:linear-gradient(110deg,rgba(20,25,47,.96),rgba(10,14,29,.98));box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.045);transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+#section-games .search-wrap:focus-within{border-color:#818cf8;box-shadow:0 0 0 3px rgba(129,140,248,.15),0 10px 28px rgba(0,0,0,.2);transform:translateY(-1px)}
+#section-games .search-icon{position:relative;display:block;width:18px;height:18px;flex:0 0 18px;font-size:0;transform:none}
+#section-games .search-icon:before{content:"";position:absolute;left:1px;top:1px;width:10px;height:10px;border:2px solid #a5b4fc;border-radius:50%}
+#section-games .search-icon:after{content:"";position:absolute;left:12px;top:12px;width:7px;height:2px;border-radius:2px;background:#a5b4fc;transform:rotate(45deg);transform-origin:left center}
+#section-games #searchInput{display:block;flex:1;min-width:0;width:0;height:54px;margin:0;padding:0;border:0!important;border-radius:0;background:transparent!important;color:#f8fafc;font:500 15px/1.4 Inter,system-ui,sans-serif;letter-spacing:0;outline:none!important;box-shadow:none!important;-webkit-appearance:none;appearance:none}
+#section-games #searchInput::placeholder{color:#8995b0;opacity:1}
+#section-games .search-clear{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;padding:0;border:1px solid rgba(165,180,252,.2);border-radius:10px;background:rgba(99,102,241,.13);color:#dbe4ff;font-size:21px;line-height:1}
+#section-games .search-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 12px;margin:8px 3px 0;color:#8793ad;font:500 11px/1.4 Inter,system-ui,sans-serif}
+#section-games #searchCount{color:#b8c4ff;font-weight:700}
+#section-games .search-empty-action{min-height:42px;padding:0 15px;border:1px solid rgba(129,140,248,.38);border-radius:11px;background:rgba(99,102,241,.15);color:#dbe4ff;font-size:12px;font-weight:700}
+@media(max-width:520px){
+ #section-games .search-panel{margin:13px 0 15px}
+ #section-games .search-wrap{min-height:54px;padding:0 13px;border-radius:14px}
+ #section-games #searchInput{height:52px;font-size:16px}
+ #section-games .search-label{font-size:10px}
+ #section-games .search-meta{font-size:10px}
+}
+
 </style>
 </head>
 <body>

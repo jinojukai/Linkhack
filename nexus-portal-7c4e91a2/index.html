@@ -1105,13 +1105,80 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
 .space-layer{background:radial-gradient(ellipse at 20% 15%,rgba(99,119,255,.19),transparent 50%),radial-gradient(ellipse at 85% 75%,rgba(167,139,250,.15),transparent 55%)}
 #musicDock{left:12px;right:12px;bottom:10px;max-width:440px;opacity:.94}
 @media(max-width:520px){.app-shell{padding-top:14px}.hero-name{font-size:38px}.stats-card{padding:14px 5px}.stat-value{font-size:19px}#musicDock{max-width:calc(100% - 16px)}}
+
+/* ===== GHOST HUB cinematic lobby ===== */
+.enter-gate{overflow:hidden;isolation:isolate;background:#05060d;transition:opacity .85s cubic-bezier(.2,.75,.2,1),visibility .85s}
+.enter-gate.hidden{visibility:hidden}
+.lobby-cosmos{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 47%,#182044 0%,#0b1023 29%,#070914 61%,#04050a 100%)}
+.lobby-nebula{position:absolute;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;filter:blur(75px);opacity:.24;mix-blend-mode:screen}
+.nebula-one{left:-27%;top:-35%;background:radial-gradient(circle,#5967ff 0%,#7c3aed 28%,transparent 68%);animation:nebulaDrift 18s ease-in-out infinite alternate}
+.nebula-two{right:-30%;bottom:-43%;background:radial-gradient(circle,#1678ba 0%,#6534a7 35%,transparent 70%);animation:nebulaDrift 22s ease-in-out infinite alternate-reverse}
+.lobby-grid{position:absolute;inset:35% -35% -50%;opacity:.19;background-image:linear-gradient(rgba(120,145,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(120,145,255,.18) 1px,transparent 1px);background-size:54px 54px;transform:perspective(450px) rotateX(63deg);transform-origin:top center;mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 72%,transparent);animation:gridFlow 18s linear infinite}
+.lobby-stars{position:absolute;inset:0}
+.lobby-star{position:absolute;width:2px;height:2px;border-radius:50%;background:#dbeafe;box-shadow:0 0 8px 2px rgba(147,197,253,.65);animation:starPulse var(--duration,3s) ease-in-out var(--delay,0s) infinite}
+.lobby-orbit{position:absolute;left:50%;top:48%;width:min(78vw,690px);height:min(25vw,220px);border:1px solid rgba(151,169,255,.17);border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg);box-shadow:0 0 35px rgba(99,102,241,.06),inset 0 0 25px rgba(99,102,241,.04)}
+.orbit-two{width:min(66vw,570px);height:min(42vw,360px);transform:translate(-50%,-50%) rotate(58deg);border-color:rgba(103,232,249,.12);animation:orbitBreathe 8s ease-in-out infinite}
+.orbit-one:after,.orbit-two:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#c4b5fd;box-shadow:0 0 14px 4px #818cf8;left:12%;top:18%}
+.orbit-two:after{left:auto;right:9%;top:67%;background:#a5f3fc;box-shadow:0 0 14px 4px #22d3ee}
+.lobby-core{position:absolute;left:50%;top:48%;width:clamp(160px,32vw,310px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:1px solid rgba(165,180,252,.14);box-shadow:0 0 80px rgba(99,102,241,.12),inset 0 0 65px rgba(99,102,241,.12);display:grid;place-items:center;animation:coreFloat 7s ease-in-out infinite}
+.lobby-core:before,.lobby-core:after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px dashed rgba(165,180,252,.18);animation:coreSpin 38s linear infinite}
+.lobby-core:after{inset:19%;border-style:solid;border-color:rgba(103,232,249,.12);animation-direction:reverse;animation-duration:26s}
+.lobby-core span{font:900 clamp(52px,12vw,100px)/1 Inter,sans-serif;letter-spacing:-.1em;padding-right:.1em;color:rgba(199,210,254,.08);text-shadow:0 0 42px rgba(129,140,248,.3)}
+.lobby-meteors{position:absolute;inset:0}
+.lobby-meteor{position:absolute;top:var(--top);left:var(--left);width:var(--length);height:1px;background:linear-gradient(90deg,transparent,rgba(165,243,252,.9),#fff);box-shadow:0 0 9px rgba(103,232,249,.7);transform:rotate(-32deg);opacity:0;animation:meteorDash var(--speed) linear var(--delay) infinite}
+.lobby-topline,.lobby-bottomline{position:absolute;left:clamp(20px,5vw,64px);right:clamp(20px,5vw,64px);display:flex;justify-content:space-between;align-items:center;color:rgba(203,213,225,.52);font:600 9px 'JetBrains Mono',monospace;letter-spacing:.16em}
+.lobby-topline{top:clamp(22px,5vh,48px)}.lobby-bottomline{bottom:clamp(22px,5vh,48px)}
+.lobby-topline i{display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:#67e8f9;box-shadow:0 0 12px #22d3ee;animation:statusBlink 2s infinite}
+.lobby-topline b,.lobby-bottomline b{color:#8b9cff}
+.lobby-center{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:-2vh}
+.lobby-emblem{display:flex;align-items:center;gap:10px;margin-bottom:25px;color:#c7d2fe;text-align:left;filter:drop-shadow(0 0 12px rgba(129,140,248,.35))}
+.emblem-cross{font-size:27px;color:#a5b4fc}.emblem-word{font:800 10px/1.2 'JetBrains Mono',monospace;letter-spacing:.22em}.emblem-word b{color:#818cf8}.emblem-code{font:500 9px 'JetBrains Mono',monospace;color:#64748b;border-left:1px solid #475569;padding-left:10px;margin-left:4px}
+.enter-welcome{display:block;font:600 10px 'JetBrains Mono',monospace;letter-spacing:.55em;color:#a5b4fc;text-shadow:0 0 20px rgba(129,140,248,.65);margin:0 0 15px;animation:welcomeIn 1.2s both}
+.enter-title{font:900 clamp(42px,10vw,94px)/.98 Inter,sans-serif;letter-spacing:-.075em;color:#f8fafc;text-shadow:0 0 24px rgba(165,180,252,.28),0 0 80px rgba(99,102,241,.28);animation:titleReveal 1.25s cubic-bezier(.16,1,.3,1) both}
+.enter-title span{font-weight:400;color:#818cf8;text-shadow:0 0 24px rgba(129,140,248,.85)}
+.lobby-subtitle{margin-top:17px;color:#94a3b8;font:500 9px 'JetBrains Mono',monospace;letter-spacing:.28em}
+.lobby-rule{display:flex;align-items:center;gap:12px;width:min(240px,58vw);margin:25px 0}
+.lobby-rule span{height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(129,140,248,.7))}
+.lobby-rule span:last-child{transform:rotate(180deg)}.lobby-rule i{font-style:normal;color:#a5b4fc;font-size:12px;text-shadow:0 0 12px #818cf8}
+.enter-btn{display:flex;align-items:center;justify-content:center;gap:18px;min-width:224px;padding:16px 24px;border-radius:4px;border:1px solid rgba(165,180,252,.58);background:linear-gradient(110deg,rgba(49,46,129,.72),rgba(30,41,75,.72));color:#f8fafc;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.2em;box-shadow:0 0 25px rgba(99,102,241,.18),inset 0 0 18px rgba(129,140,248,.08);position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.enter-btn:before{content:"";position:absolute;top:-80%;left:-45%;width:30%;height:260%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transform:rotate(24deg);animation:buttonSheen 4s ease-in-out infinite}
+.enter-btn:hover{transform:translateY(-3px);border-color:#c4b5fd;box-shadow:0 0 34px rgba(129,140,248,.38),inset 0 0 20px rgba(129,140,248,.14)}
+.enter-btn-icon{font-size:16px;color:#a5b4fc}.enter-btn b{font-size:16px;color:#a5b4fc}
+.enter-btn.burst{animation:btnBurst .85s ease-in forwards}
+.lobby-hint{margin-top:15px;color:#64748b;font:500 8px 'JetBrains Mono',monospace;letter-spacing:.18em}.lobby-hint span{color:#818cf8;padding:0 5px}
+.lobby-equalizer{height:14px;display:flex;align-items:center;gap:3px}.lobby-equalizer i{width:2px;height:5px;background:#818cf8;box-shadow:0 0 6px #818cf8;animation:eq .8s ease-in-out infinite alternate}.lobby-equalizer i:nth-child(2n){animation-delay:.3s}.lobby-equalizer i:nth-child(3n){animation-delay:.55s}
+.lobby-corner{position:absolute;width:36px;height:36px;border-color:rgba(129,140,248,.4);border-style:solid;z-index:2}.corner-tl{top:18px;left:18px;border-width:1px 0 0 1px}.corner-br{right:18px;bottom:18px;border-width:0 1px 1px 0}
+@keyframes nebulaDrift{to{transform:translate(12%,10%) scale(1.18)}}@keyframes gridFlow{to{background-position:0 54px,54px 0}}
+@keyframes starPulse{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+@keyframes orbitBreathe{50%{opacity:.55;filter:brightness(1.7)}}@keyframes coreFloat{50%{transform:translate(-50%,-52%) scale(1.035)}}
+@keyframes coreSpin{to{transform:rotate(360deg)}}@keyframes meteorDash{0%{opacity:0;transform:translate(0,0) rotate(-32deg)}8%{opacity:.9}75%{opacity:.7}100%{opacity:0;transform:translate(-55vw,55vh) rotate(-32deg)}}
+@keyframes statusBlink{50%{opacity:.35}}@keyframes titleReveal{from{opacity:0;filter:blur(12px);transform:translateY(18px);letter-spacing:.05em}to{opacity:1;filter:blur(0);transform:none;letter-spacing:-.075em}}
+@keyframes buttonSheen{0%,65%{left:-45%}100%{left:145%}}@keyframes eq{to{height:13px;opacity:.45}}
+@media(max-width:520px){.lobby-topline,.lobby-bottomline{font-size:7px;letter-spacing:.1em}.lobby-emblem{margin-bottom:22px}.lobby-subtitle{font-size:8px;letter-spacing:.18em}.lobby-core{width:210px}.enter-btn{min-width:210px}.lobby-grid{background-size:38px 38px}}
+@media(prefers-reduced-motion:reduce){.lobby-nebula,.lobby-grid,.lobby-orbit,.lobby-core,.lobby-core:before,.lobby-core:after,.lobby-star,.lobby-meteor,.enter-welcome,.enter-title,.enter-btn:before,.lobby-equalizer i{animation:none!important}.enter-gate,.enter-btn{transition:none!important}}
+
 </style>
 </head>
 <body>
 <div class="enter-gate" id="enterGate">
-  <div class="enter-welcome">WELCOME TO</div>
-  <div class="enter-title">GHOST // HUB</div>
-  <button type="button" class="enter-btn" id="enterBtn">▶ VÀO TRANG</button>
+  <div class="lobby-cosmos" aria-hidden="true">
+    <div class="lobby-nebula nebula-one"></div><div class="lobby-nebula nebula-two"></div>
+    <div class="lobby-grid"></div><div class="lobby-orbit orbit-one"></div><div class="lobby-orbit orbit-two"></div>
+    <div class="lobby-core"><span>GH</span></div><div class="lobby-stars" id="lobbyStars"></div>
+    <div class="lobby-meteors" id="lobbyMeteors"></div>
+  </div>
+  <div class="lobby-topline"><span><i></i> SYSTEM ONLINE</span><span>GHOST NETWORK <b>·</b> 2026</span></div>
+  <div class="lobby-center">
+    <div class="lobby-emblem"><span class="emblem-cross">✦</span><span class="emblem-word">GHOST<br><b>DIVISION</b></span><span class="emblem-code">GH-026</span></div>
+    <div class="enter-welcome">WELCOME TO</div>
+    <div class="enter-title">GHOST <span>//</span> HUB</div>
+    <div class="lobby-subtitle">YOUR PORTAL TO THE DIGITAL REALM</div>
+    <div class="lobby-rule"><span></span><i>✧</i><span></span></div>
+    <button type="button" class="enter-btn" id="enterBtn"><span class="enter-btn-icon">↗</span><span>ENTER THE HUB</span><b>→</b></button>
+    <div class="lobby-hint">PRESS TO INITIALIZE <span>•</span> EXPERIENCE</div>
+  </div>
+  <div class="lobby-bottomline"><span>SECURE CONNECTION <b>●</b></span><span class="lobby-equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>EST. 2026 <b>／</b> VIETNAM</span></div>
+  <div class="lobby-corner corner-tl"></div><div class="lobby-corner corner-br"></div>
 </div>
 <div class="space-layer" id="spaceLayer" aria-hidden="true"></div>
 <div class="app-shell">
@@ -1385,7 +1452,20 @@ async function loadGames(){
 }
 $('searchInput').addEventListener('input',renderGames);
 $('categoryFilterBar').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;renderFilters();renderGames()});
-$('enterBtn').addEventListener('click',()=>{$('enterGate').classList.add('hidden');setTimeout(()=>$('enterGate')?.remove(),550);if(window.NexusMusic)window.NexusMusic.unlockLobbySound()});
+
+const lobbyStars=$('lobbyStars'),lobbyMeteors=$('lobbyMeteors');
+if(lobbyStars&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(let n=0;n<76;n++){const star=document.createElement('i');star.className='lobby-star';star.style.left=(Math.random()*100)+'%';star.style.top=(Math.random()*100)+'%';star.style.setProperty('--duration',(2+Math.random()*4)+'s');star.style.setProperty('--delay',(-Math.random()*5)+'s');star.style.opacity=(.25+Math.random()*.65).toFixed(2);lobbyStars.appendChild(star)}
+  for(let n=0;n<6;n++){const meteor=document.createElement('i');meteor.className='lobby-meteor';meteor.style.setProperty('--top',(8+Math.random()*78)+'%');meteor.style.setProperty('--left',(18+Math.random()*100)+'%');meteor.style.setProperty('--length',(70+Math.random()*110)+'px');meteor.style.setProperty('--speed',(5+Math.random()*7)+'s');meteor.style.setProperty('--delay',(-Math.random()*12)+'s');lobbyMeteors.appendChild(meteor)}
+}
+
+$('enterBtn').addEventListener('click',()=>{
+  const gate=$('enterGate'),btn=$('enterBtn');
+  btn.classList.add('burst');gate.classList.add('welcoming');
+  gate.classList.add('hidden');
+  setTimeout(()=>gate?.remove(),900);
+  if(window.NexusMusic)window.NexusMusic.unlockLobbySound();
+});
 $('menuOpen').addEventListener('click',()=>$('drawerBackdrop').classList.add('open'));
 $('drawerClose').addEventListener('click',()=>$('drawerBackdrop').classList.remove('open'));
 $('drawerBackdrop').addEventListener('click',e=>{if(e.target===$('drawerBackdrop'))$('drawerBackdrop').classList.remove('open')});

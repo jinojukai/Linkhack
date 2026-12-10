@@ -1,0 +1,95 @@
+name: HTML and JavaScript checks
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  check-html-js:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Parse HTML and syntax-check inline JavaScript
+        shell: bash
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess
+          import tempfile
+
+          class ScriptCollector(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=False)
+                  self.in_script = False
+                  self.is_js = False
+                  self.parts = []
+                  self.scripts = []
+
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script":
+                      attrs = dict(attrs)
+                      kind = (attrs.get("type") or "").lower().split(";")[0].strip()
+                      self.in_script = True
+                      self.is_js = not attrs.get("src") and kind in ("", "text/javascript", "application/javascript", "module")
+                      self.parts = []
+
+              def handle_data(self, data):
+                  if self.in_script and self.is_js:
+                      self.parts.append(data)
+
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.in_script:
+                      source = "".join(self.parts)
+                      if self.is_js and source.strip():
+                          self.scripts.append(source)
+                      self.in_script = False
+                      self.is_js = False
+                      self.parts = []
+
+          files = sorted(p for p in Path(".").rglob("*.html")
+                         if not any(part in {".git", "node_modules"} for part in p.parts))
+          if not files:
+              raise SystemExit("No HTML files found to check.")
+
+          failures = []
+          checked_scripts = 0
+          for path in files:
+              parser = ScriptCollector()
+              try:
+                  parser.feed(path.read_text(encoding="utf-8"))
+                  parser.close()
+              except Exception as exc:
+                  failures.append(f"{path}: HTML parser error: {exc}")
+                  continue
+
+              for number, source in enumerate(parser.scripts, 1):
+                  with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8") as tmp:
+                      tmp.write(source)
+                      tmp.flush()
+                      result = subprocess.run(["node", "--check", tmp.name],
+                                               text=True, capture_output=True)
+                  checked_scripts += 1
+                  if result.returncode:
+                      failures.append(f"{path}: inline script {number}:\n{result.stderr}")
+
+          print(f"Parsed {len(files)} HTML file(s); syntax-checked {checked_scripts} inline JavaScript block(s).")
+          if failures:
+              print("\n".join(failures))
+              raise SystemExit(1)
+          PY

@@ -503,6 +503,19 @@ footer strong{color:var(--cyan);letter-spacing:2px}
 #musicSeek{width:100%;accent-color:#35e6ff;cursor:pointer}
 #musicPlaylist{display:none;max-height:250px;overflow:auto;border-top:1px solid #263249;padding:8px}
 #musicPlaylist.open{display:block}
+
+.dj-bot{border-top:1px solid #263249;padding:10px 12px;background:linear-gradient(90deg,#102334,#17152d)}
+.dj-bot-head{display:flex;align-items:center;gap:9px}
+.dj-bot-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#35e6ff18;font-size:17px}
+.dj-bot-head strong{display:block;font-size:10px;letter-spacing:1px;color:#35e6ff}
+.dj-bot-head small{display:block;margin-top:3px;font-size:9px;color:#91a0b8}
+.dj-live{margin-left:auto;font-size:8px;color:#7ce9b3;letter-spacing:1px}
+.dj-bot-actions{display:flex;gap:6px;margin-top:9px}
+.dj-bot-actions button{flex:1;min-width:0;padding:7px 4px;border:1px solid #33445d;border-radius:7px;background:#172238;color:#dce7f7;font-size:8px;font-weight:800;cursor:pointer}
+.dj-bot-actions button:hover{border-color:#35e6ff;color:#35e6ff}
+.dj-bot-actions button[aria-pressed="true"]{border-color:#35e6ff;color:#35e6ff}
+@media(max-width:520px){.dj-bot-actions button{font-size:7px;padding:7px 2px}}
+
 .music-track{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;color:#dce7f7;text-align:left;cursor:pointer}
 .music-track:hover,.music-track.active{background:#35e6ff16;color:#35e6ff}
 .music-track span:first-child{width:22px;color:#71849d;font-size:10px}
@@ -785,6 +798,15 @@ await loadGames();
     <span id="musicDuration">--:--</span>
   </div>
   <div id="musicPlaylist" aria-label="Danh sách bài nhạc"></div>
+  <div id="djBot" class="dj-bot" aria-live="polite">
+    <div class="dj-bot-head"><span class="dj-bot-icon">🤖</span><span><strong>NEXUS DJ BOT</strong><small id="djBotStatus">Đang giám sát nhạc sảnh</small></span><span class="dj-live">● LIVE</span></div>
+    <div class="dj-bot-actions">
+      <button type="button" id="djRetry">↻ THỬ PHÁT</button>
+      <button type="button" id="djNext">⏭ BÀI TIẾP</button>
+      <button type="button" id="djAuto" aria-pressed="true">AUTO: ON</button>
+    </div>
+  </div>
+
   <div class="music-credit">EDM miễn phí từ Otomusu · dùng được cho dự án thương mại, không bắt buộc ghi công. <a href="https://www.otomusu.com/en/music/genre/edm/" target="_blank" rel="noopener noreferrer">Nguồn nhạc & điều khoản</a>.</div>
   <audio id="musicAudio" preload="none"></audio>
 </aside>
@@ -893,6 +915,48 @@ await loadGames();
   audio.addEventListener("pause",() => {playBtn.textContent="▶";playBtn.setAttribute("aria-label","Phát nhạc");});
   audio.addEventListener("ended",() => loadTrack(active+1,true));
   audio.addEventListener("error",() => {artist.textContent="Bài này tạm không khả dụng · thử bài kế tiếp";});
+
+  // NEXUS DJ BOT: theo dõi lỗi phát, thử lại hoặc tự chuyển bài.
+  const botStatus = document.getElementById("djBotStatus");
+  const botRetry = document.getElementById("djRetry");
+  const botNext = document.getElementById("djNext");
+  const botAuto = document.getElementById("djAuto");
+  let botAutoEnabled = true;
+  let botSkipCount = 0;
+  function botSay(message){ if(botStatus) botStatus.textContent = message; }
+  botRetry.addEventListener("click",() => {
+    botSkipCount = 0;
+    audio.muted = false;
+    loadTrack(active,true);
+    botSay("DJ Bot đang thử phát lại...");
+  });
+  botNext.addEventListener("click",() => {
+    botSkipCount = 0;
+    audio.muted = false;
+    loadTrack(active+1,true);
+    botSay("Đã chuyển sang bài tiếp theo");
+  });
+  botAuto.addEventListener("click",() => {
+    botAutoEnabled = !botAutoEnabled;
+    botAuto.textContent = "AUTO: " + (botAutoEnabled ? "ON" : "OFF");
+    botAuto.setAttribute("aria-pressed",String(botAutoEnabled));
+    botSay(botAutoEnabled ? "Tự động xử lý lỗi đã bật" : "Tự động xử lý lỗi đã tắt");
+  });
+  audio.addEventListener("playing",() => {
+    botSkipCount = 0;
+    botSay("Nhạc sảnh đang phát · DJ Bot giám sát");
+  });
+  audio.addEventListener("error",() => {
+    botSay("Bài hiện tại không phát được");
+    if(botAutoEnabled && botSkipCount < tracks.length-1){
+      botSkipCount++;
+      botSay("Đang tự chuyển bài ("+botSkipCount+"/"+(tracks.length-1)+")...");
+      setTimeout(() => loadTrack(active+1,true),700);
+    } else if(botAutoEnabled){
+      botSay("Chưa tìm được nguồn nhạc · thử nút THỬ PHÁT");
+    }
+  });
+
   // Lobby theme: phát ngay trong thao tác nhấn VÀO GAME để tương thích
   // chính sách autoplay của trình duyệt (không thể ép phát có tiếng khi chưa tương tác).
   function startLobby(){

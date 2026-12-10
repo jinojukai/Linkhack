@@ -807,25 +807,17 @@ await loadGames();
     </div>
   </div>
 
-  <div class="music-credit">EDM miễn phí từ Otomusu · dùng được cho dự án thương mại, không bắt buộc ghi công. <a href="https://www.otomusu.com/en/music/genre/edm/" target="_blank" rel="noopener noreferrer">Nguồn nhạc & điều khoản</a>.</div>
+  <div class="music-credit">Nhạc từ Wikimedia Commons. Ghi công: Waterflame (CC BY-SA 3.0), DarkNexal (CC BY 3.0), Kevin MacLeod (CC BY 3.0). <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Nguồn nhạc & giấy phép</a>.</div>
   <audio id="musicAudio" preload="none"></audio>
 </aside>
 <script>
 (() => {
   const tracks = [
-    {title:"Glacier Drop",genre:"Epic EDM",src:"https://www.otomusu.com/audio/%E6%B0%B7%E6%B2%B3%E3%81%AE%E3%83%89%E3%83%AD%E3%83%83%E3%83%97.mp3"},
-    {title:"Midnight Overdrive",genre:"Eurobeat · 145 BPM",src:"https://www.otomusu.com/audio/%E3%83%9F%E3%83%83%E3%83%89%E3%83%8A%E3%82%A4%E3%83%88%E3%83%BB%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96.mp3"},
-    {title:"Dubstep Breaker",genre:"Dubstep",src:"https://www.otomusu.com/audio/%E3%83%80%E3%83%96%E3%82%B9%E3%83%86%E3%83%83%E3%83%97%E3%83%BB%E3%83%96%E3%83%AC%E3%82%A4%E3%82%AB%E3%83%BC.mp3"},
-    {title:"Starlight Arpeggio",genre:"Trance EDM",src:"https://www.otomusu.com/audio/%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%88%E3%83%BB%E3%82%A2%E3%83%AB%E3%83%9A%E3%82%B8%E3%82%AA.mp3"},
-    {title:"Neon Beat Runner",genre:"Eurobeat",src:"https://www.otomusu.com/audio/%E3%83%8D%E3%82%AA%E3%83%B3%E3%83%BB%E3%83%93%E3%83%BC%E3%83%88%E3%83%BB%E3%83%A9%E3%83%B3%E3%83%8A%E3%83%BC.mp3"},
-    {title:"Sunrise Liquid DnB",genre:"Drum & Bass",src:"https://www.otomusu.com/audio/%E6%9C%9D%E7%84%BC%E3%81%91%E3%81%AE%E3%83%AA%E3%82%AD%E3%83%83%E3%83%89%E3%83%BB%E3%83%89%E3%83%A9%E3%83%A0%E3%83%B3%E3%83%99%E3%83%BC%E3%82%B9.mp3"},
-    {title:"Night Highway Synthwave",genre:"Synthwave",src:"https://www.otomusu.com/audio/%E5%A4%9C%E3%81%AE%E3%83%8F%E3%82%A4%E3%82%A6%E3%82%A7%E3%82%A4%E3%83%BB%E3%82%B7%E3%83%B3%E3%82%BB%E3%82%A6%E3%82%A7%E3%82%A4%E3%83%B4.mp3"},
-    {title:"Shake the Arena",genre:"Trap EDM",src:"https://www.otomusu.com/audio/%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A%E3%82%92%E6%8F%BA%E3%82%89%E3%81%9B.mp3"},
-    {title:"Skyward Hardstyle Fest",genre:"Hardstyle",src:"https://www.otomusu.com/audio/%E5%A4%A9%E7%A9%BA%E3%81%AE%E3%83%8F%E3%83%BC%E3%83%89%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%83%BB%E3%83%95%E3%82%A7%E3%82%B9.mp3"},
-    {title:"Sugar Glitch Hyperpop",genre:"Hyperpop",src:"https://www.otomusu.com/audio/%E3%82%B7%E3%83%A5%E3%82%AC%E3%83%BC%E3%82%B0%E3%83%AA%E3%83%83%E3%83%81%E3%83%BB%E3%83%8F%E3%82%A4%E3%83%91%E3%83%BC%E3%83%9D%E3%83%83%E3%83%97.mp3"},
-    {title:"Late Night Deep House",genre:"Deep House",src:"https://www.otomusu.com/audio/%E6%B7%B1%E5%A4%9C%E3%81%AE%E3%83%87%E3%82%A3%E3%83%BC%E3%83%97%E3%83%8F%E3%82%A6%E3%82%B9%E3%83%BB%E3%83%A9%E3%82%A6%E3%83%B3%E3%82%B8.mp3"},
-    {title:"King's Trap Fanfare",genre:"Trap · Bass",src:"https://www.otomusu.com/audio/%E7%8E%8B%E6%A7%98%E3%81%AE%E3%83%88%E3%83%A9%E3%83%83%E3%83%97%E3%83%BB%E3%83%95%E3%82%A1%E3%83%B3%E3%83%95%E3%82%A1%E3%83%BC%E3%83%AC.mp3"}
-  ];
+    {title:"Electroman Adventures V3",genre:"EDM · Waterflame · CC BY-SA 3.0",src:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Electroman_Adventures_V3_by_Waterflame.mp3"},
+    {title:"Cyberstories",genre:"Cyberpunk EDM · DarkNexal · CC BY 3.0",src:"https://commons.wikimedia.org/wiki/Special:Redirect/file/DarkNexal_-_Cyberstories.opus"},
+    {title:"Truth (Midtempo Bass)",genre:"Midtempo Bass · DarkNexal · CC BY 3.0",src:"https://commons.wikimedia.org/wiki/Special:Redirect/file/DarkNexal_-_Truth_%28Midtempo-Bass%29.opus"},
+    {title:"Ultra Polka",genre:"Electronic · Kevin MacLeod · CC BY 3.0",src:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Ultra_Polka_%28ISRC_USUAN1500069%29.mp3"}
+  ];;
   const audio = document.getElementById("musicAudio");
   const title = document.getElementById("musicTitle");
   const artist = document.getElementById("musicArtist");
@@ -866,7 +858,7 @@ await loadGames();
     const track = tracks[active];
     audio.src = track.src;
     title.textContent = track.title;
-    artist.textContent = track.genre + " · Otomusu";
+    artist.textContent = track.genre;
     seek.value = "0";
     currentTime.textContent = "0:00";
     duration.textContent = "--:--";
@@ -968,7 +960,7 @@ await loadGames();
     audio.muted = true; // Autoplay im lặng được trình duyệt cho phép ở lobby.
     audio.load();
     title.textContent = track.title;
-    artist.textContent = track.genre + " · Lobby music · Otomusu";
+    artist.textContent = track.genre + " · Lobby music";
     seek.value = "0";
     currentTime.textContent = "0:00";
     duration.textContent = "--:--";

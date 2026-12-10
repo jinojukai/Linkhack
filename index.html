@@ -663,7 +663,7 @@ if(introScreen && enterGame){
   enterGame.addEventListener("click",()=>{
     if(introStarted) return;
     introStarted = true;
-    if(window.NexusMusic) window.NexusMusic.startLobby();
+    if(window.NexusMusic) window.NexusMusic.unlockLobbySound();
 
     enterGame.disabled = true;
     introScreen.classList.add("cracking");
@@ -900,6 +900,8 @@ await loadGames();
     const track = tracks[0];
     audio.pause();
     audio.src = track.src;
+    audio.loop = false;
+    audio.muted = true; // Autoplay im lặng được trình duyệt cho phép ở lobby.
     audio.load();
     title.textContent = track.title;
     artist.textContent = track.genre + " · Lobby music · Otomusu";
@@ -908,17 +910,23 @@ await loadGames();
     duration.textContent = "--:--";
     renderPlaylist();
     audio.play().catch(() => {
-      artist.textContent = "Không phát được bài lobby · thử nút Play";
+      artist.textContent = "Nhấn VÀO GAME để bật nhạc lobby";
+    });
+  }
+  function unlockLobbySound(){
+    audio.muted = false;
+    if(audio.paused) audio.play().catch(() => {
+      artist.textContent = "Nhấn Play để phát nhạc";
     });
   }
   function startMain(){
-    // Chuyển sang playlist EDM khi vào thư viện chính.
-    loadTrack(1,true);
+    // Giữ bài lobby chạy tiếp, không đổi nhạc sau hoạt ảnh vào game.
+    unlockLobbySound();
   }
-  window.NexusMusic = {startLobby,startMain};
+  window.NexusMusic = {startLobby,startMain,unlockLobbySound};
   renderPlaylist();
-  // Không gọi audio.play() lúc tải trang: trình duyệt thường chặn autoplay có tiếng.
-  // Nhạc lobby sẽ bắt đầu ngay khi người dùng nhấn nút VÀO GAME.
+  // Khởi động nhạc lobby khi mở trang; bật tiếng ở tương tác đầu tiên.
+  startLobby();
 })();
 </script>
 

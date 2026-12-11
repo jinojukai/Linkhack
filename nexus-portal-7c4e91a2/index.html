@@ -1586,6 +1586,23 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
  outline:2px solid #9ba8ff!important;outline-offset:3px!important;
 }
 
+
+/* GHOST HUB reset control — single source of truth */
+#section-games .gh-reset-filter{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;width:max-content!important;max-width:100%!important;
+  min-height:42px!important;margin:10px 0 0!important;padding:0 16px!important;
+  border:1px solid rgba(145,160,255,.42)!important;border-radius:12px!important;
+  background:linear-gradient(110deg,#303c91 0%,#51408f 100%)!important;
+  color:#f4f6ff!important;-webkit-text-fill-color:#f4f6ff!important;
+  font:700 12px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.035em!important;
+  text-align:center!important;text-decoration:none!important;white-space:normal!important;
+  cursor:pointer!important;box-shadow:0 7px 18px rgba(34,40,110,.28),inset 0 1px rgba(255,255,255,.12)!important;
+  -webkit-appearance:none!important;appearance:none!important;
+}
+#section-games .gh-reset-filter:active{transform:translateY(1px)!important}
+#section-games .gh-reset-filter:focus-visible{outline:2px solid #a5b4fc!important;outline-offset:3px!important}
+
 </style>
 </head>
 <body>
@@ -1869,7 +1886,7 @@ function renderGames(){
   const e=document.createElement('div');e.className='mod-card';
   const body=document.createElement('div');body.className='mod-body';
   const p=document.createElement('p');p.className='mod-desc';p.style.display='block';p.textContent='Không tìm thấy nội dung phù hợp. Hãy thử từ khóa khác hoặc xóa bộ lọc.';
-  const reset=document.createElement('div');reset.className='gh-reset-filter';reset.setAttribute('role','button');reset.setAttribute('tabindex','0');reset.textContent='XÓA TÌM KIẾM & BỘ LỌC';
+  const reset=document.createElement('a');reset.className='gh-reset-filter';reset.href='#section-games';reset.setAttribute('role','button');reset.setAttribute('aria-label','Xóa tìm kiếm và bộ lọc');reset.textContent='✦  XÓA TÌM KIẾM & BỘ LỌC';
   const resetStyle={
    display:'inline-flex','align-items':'center','justify-content':'center',
    'box-sizing':'border-box',width:'max-content','max-width':'100%',
@@ -1886,8 +1903,8 @@ function renderGames(){
   };
   Object.entries(resetStyle).forEach(([key,value])=>reset.style.setProperty(key,value,'important'));
 
-  reset.addEventListener('click',()=>{$('searchInput').value='';activeFilter='all';renderFilters();renderGames();$('searchInput').focus()});
-  reset.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();reset.click()}});
+  reset.addEventListener('click',ev=>{ev.preventDefault();$('searchInput').value='';activeFilter='all';renderFilters();renderGames();$('searchInput').focus()});
+  reset.addEventListener('keydown',ev=>{if(ev.key===' '){ev.preventDefault();reset.click()}});
   body.append(p,reset);e.append(body);root.append(e);return;
  }
  filtered.forEach(g=>{

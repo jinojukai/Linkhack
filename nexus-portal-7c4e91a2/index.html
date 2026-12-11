@@ -1543,6 +1543,32 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
   text-align:left!important;opacity:1!important;
 }
 
+
+/* Empty-results reset button: override browser and global button defaults. */
+#section-games #modCardsContainer .mod-card .mod-body button.search-empty-action,
+#section-games #modCardsContainer .mod-card .mod-body button.search-empty-action:hover,
+#section-games #modCardsContainer .mod-card .mod-body button.search-empty-action:focus,
+#section-games #modCardsContainer .mod-card .mod-body button.search-empty-action:active{
+  -webkit-appearance:none!important;appearance:none!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:0!important;max-width:100%!important;
+  min-height:42px!important;height:42px!important;
+  margin:8px 0 0!important;padding:0 16px!important;
+  border:1px solid rgba(145,160,255,.34)!important;
+  border-radius:12px!important;
+  background:linear-gradient(110deg,rgba(79,96,220,.30),rgba(111,82,205,.26))!important;
+  background-color:rgba(79,96,220,.24)!important;
+  color:#e4eaff!important;-webkit-text-fill-color:#e4eaff!important;
+  font:700 12px/1 Inter,system-ui,sans-serif!important;
+  letter-spacing:.035em!important;text-align:center!important;
+  text-decoration:none!important;white-space:normal!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.06),0 5px 16px rgba(0,0,0,.18)!important;
+  outline:none!important;filter:none!important;transform:none!important;
+}
+#section-games #modCardsContainer .mod-card .mod-body button.search-empty-action:focus-visible{
+  outline:2px solid #9ba8ff!important;outline-offset:3px!important;
+}
+
 </style>
 </head>
 <body>

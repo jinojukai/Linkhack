@@ -1416,6 +1416,14 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
   #spaceLayer.space-layer,#spaceLayer.space-layer:before,#spaceLayer.space-layer:after{animation:none!important}
 }
 
+
+/* Final direct fixes for mobile rendering */
+#section-games .gh-search{display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important;box-sizing:border-box!important}
+#section-games .gh-search-field{display:flex!important;align-items:center!important;width:100%!important;box-sizing:border-box!important}
+#section-games #searchInput{flex:1 1 0%!important;width:1px!important;min-width:0!important;background:transparent!important;color:#f8faff!important;border:0!important;box-shadow:none!important}
+#section-games #searchInput::placeholder{color:#8996b7!important;opacity:1!important}
+#section-games .gh-search-glass{width:20px!important;height:20px!important;flex:0 0 20px!important;stroke:#a5b4fc!important;fill:none!important}
+
 </style>
 </head>
 <body>
@@ -1450,7 +1458,7 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
     <button type="button" class="menu-btn" id="menuOpen" aria-label="Mở menu">☰</button>
   </div>
   <header class="profile-hero">
-    <div class="avatar-ring"><div class="avatar-box"><div class="avatar-fallback">GH</div></div></div>
+    
     <div class="handle-pill">GHOST HUB // OFFICIAL PORTAL</div>
     <div class="hero-kicker">Trung tâm liên kết</div>
     <div class="hero-name-row"><h1 class="hero-name">GHOST HUB</h1><span class="verified-badge">✓</span></div>
@@ -1470,9 +1478,9 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
         <span class="gh-search-title">GAME &amp; CLIENT <i> / </i> TÌM KIẾM</span>
         <span class="gh-search-total" id="searchCount" aria-live="polite">Đang tải…</span>
       </div>
-      <div class="gh-search-field" role="search">
+      <div class="gh-search-field" role="search" style="display:flex;align-items:center;gap:11px;width:100%;height:52px;min-height:52px;padding:0 13px;box-sizing:border-box;border:1px solid rgba(145,160,255,.32);border-radius:14px;background:linear-gradient(110deg,rgba(5,10,25,.99),rgba(14,19,43,.99));box-shadow:inset 0 2px 7px rgba(0,0,0,.32),0 4px 14px rgba(0,0,0,.16)">
         <svg class="gh-search-glass" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-        <input id="searchInput" type="search" placeholder="Tìm game, ứng dụng..." aria-label="Tìm game và ứng dụng" autocomplete="off" spellcheck="false">
+        <input id="searchInput" type="search" placeholder="Tìm game, ứng dụng..." aria-label="Tìm game và ứng dụng" autocomplete="off" spellcheck="false" style="display:block;flex:1 1 0%;width:1px;min-width:0;height:100%;margin:0;padding:0;border:0;border-radius:0;outline:0;background:transparent;color:#f8faff;box-shadow:none;font:500 16px/1.4 Inter,system-ui,sans-serif;appearance:none;-webkit-appearance:none">
         <button id="clearSearch" class="gh-search-clear" type="button" aria-label="Xóa tìm kiếm" title="Xóa" hidden>×</button>
       </div>
       <div class="gh-search-foot"><span id="searchHint">Tìm nhanh theo tên hoặc mô tả</span><span class="gh-search-key">GHOST HUB</span></div>

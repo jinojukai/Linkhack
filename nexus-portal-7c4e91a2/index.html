@@ -1472,6 +1472,32 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
  color:#aab6d3!important;-webkit-text-fill-color:#aab6d3!important;opacity:1!important;
 }
 
+
+/* Search icon must never inherit global SVG/circle sizing. */
+#section-games .gh-search-field .gh-search-glass{
+  position:relative!important;display:block!important;flex:0 0 20px!important;
+  width:20px!important;min-width:20px!important;max-width:20px!important;
+  height:20px!important;min-height:20px!important;max-height:20px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;overflow:visible!important;
+}
+#section-games .gh-search-field .gh-search-glass:before{
+  content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;
+  border:2px solid #a5b4fc;border-radius:50%;background:transparent;
+}
+#section-games .gh-search-field .gh-search-glass:after{
+  content:"";position:absolute;left:14px;top:14px;width:6px;height:2px;
+  border-radius:2px;background:#a5b4fc;transform:rotate(45deg);transform-origin:left center;
+}
+#section-games .gh-search-field #searchInput{
+  flex:1 1 0%!important;width:0!important;min-width:0!important;max-width:none!important;
+  text-align:left!important;direction:ltr!important;unicode-bidi:plaintext!important;
+  padding-inline:0!important;margin-inline:0!important;
+}
+#section-games .gh-search-field #searchInput::placeholder{
+  text-align:left!important;direction:ltr!important;
+}
+
 </style>
 </head>
 <body>
@@ -1527,7 +1553,7 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
         <span class="gh-search-total" id="searchCount" aria-live="polite">Đang tải…</span>
       </div>
       <div class="gh-search-field" role="search" style="display:flex;align-items:center;gap:11px;width:100%;height:52px;min-height:52px;padding:0 13px;box-sizing:border-box;border:1px solid rgba(145,160,255,.32);border-radius:14px;background:linear-gradient(110deg,rgba(5,10,25,.99),rgba(14,19,43,.99));box-shadow:inset 0 2px 7px rgba(0,0,0,.32),0 4px 14px rgba(0,0,0,.16)">
-        <svg class="gh-search-glass" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <span class="gh-search-glass" aria-hidden="true"></span>
         <input id="searchInput" type="text" placeholder="Tìm game, ứng dụng..." aria-label="Tìm game và ứng dụng" autocomplete="off" spellcheck="false" style="display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;background:transparent!important;background-color:transparent!important;color:#f8faff!important;-webkit-text-fill-color:#f8faff!important;caret-color:#a5b4fc!important;box-shadow:none!important;font:500 16px/1.4 Inter,system-ui,sans-serif!important;appearance:none!important;-webkit-appearance:none!important;color-scheme:dark">
         <button id="clearSearch" class="gh-search-clear" type="button" aria-label="Xóa tìm kiếm" title="Xóa" hidden>×</button>
       </div>

@@ -1446,6 +1446,16 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
   color:#8996b7!important;-webkit-text-fill-color:#8996b7!important;opacity:1!important;
 }
 
+
+/* Prevent the entry lobby from remaining above the app after launch. */
+#enterGate.hidden{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+#enterGate .lobby-core{display:none!important}
+
 </style>
 </head>
 <body>
@@ -1457,7 +1467,7 @@ body{background-color:#090a11;background-image:radial-gradient(circle at 12% 16%
       <div class="rift rift-a"></div><div class="rift rift-b"></div><div class="rift rift-c"></div>
       <div class="multiverse-label label-a">EARTH // PRIME</div><div class="multiverse-label label-b">VOID // 07</div><div class="multiverse-label label-c">NEXUS // ∞</div>
     </div><div class="lobby-orbit orbit-one"></div><div class="lobby-orbit orbit-two"></div>
-    <div class="lobby-core"><span>GH</span></div><div class="lobby-stars" id="lobbyStars"></div>
+    <div class="lobby-stars" id="lobbyStars"></div>
     <div class="lobby-meteors" id="lobbyMeteors"></div>
   </div>
   <div class="lobby-topline"><span><i></i> SYSTEM ONLINE</span><span>GHOST NETWORK <b>·</b> 2026</span></div>
